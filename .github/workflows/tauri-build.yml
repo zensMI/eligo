@@ -1,0 +1,101 @@
+name: Build Linux packages
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ${{ matrix.container }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Ubuntu/Debian: deb + appimage
+          - distro: ubuntu-24.04
+            container: ubuntu:24.04
+            package_manager: apt
+            install_cmd: |
+              apt-get update -qq
+              DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+                curl ca-certificates build-essential \
+                libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev \
+                patchelf fuse libfuse2
+          # Fedora: rpm
+          - distro: fedora-41
+            container: fedora:41
+            package_manager: dnf
+            install_cmd: |
+              dnf install -y \
+                curl ca-certificates gcc gcc-c++ make \
+                webkit2gtk3-devel libappindicator-gtk3-devel librsvg2-devel \
+                patchelf fuse fuse-libs
+          # openSUSE: rpm
+          - distro: opensuse-tumbleweed
+            container: opensuse/tumbleweed:latest
+            package_manager: zypper
+            install_cmd: |
+              zypper install -y \
+                curl ca-certificates gcc gcc-c++ make \
+                libwebkit2gtk-4_1-devel libappindicator3-devel librsvg-devel \
+                patchelf fuse
+          # Arch: pacman + appimage
+          - distro: archlinux
+            container: archlinux:latest
+            package_manager: pacman
+            install_cmd: |
+              pacman -Syu --noconfirm
+              pacman -S --noconfirm \
+                curl base-devel \
+                webkit2gtk libappindicator-gtk3 librsvg \
+                patchelf fuse
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+
+      - name: Install system dependencies
+        run: ${{ matrix.install_cmd }}
+
+      - name: Install Tauri CLI
+        uses: tauri-apps/tauri-action@v0
+        with:
+          args: ci
+
+      - name: Build
+        run: cargo tauri build
+
+      - name: Get version
+        id: version
+        run: |
+          VERSION=$(grep '^version' src-tauri/Cargo.toml | head -1 | sed 's/.*"\(.*\)".*/\1/')
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: eligo-${{ matrix.distro }}
+          path: |
+            src-tauri/target/release/bundle/**/*
+          retention-days: 30
+
+      - name: Create release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            src-tauri/target/release/bundle/deb/*.deb
+            src-tauri/target/release/bundle/rpm/*.rpm
+            src-tauri/target/release/bundle/appimage/*.AppImage
+            src-tauri/target/release/bundle/pacman/*.pkg.tar.zst
+          generate_release_notes: true
