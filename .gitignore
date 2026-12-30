@@ -40,6 +40,7 @@ android/keystore.properties
 desktop/node_modules/
 desktop/dist/
 desktop/www/
+app/node_modules/
 
 # Tauri desktop build outputs
 src-tauri/target/
