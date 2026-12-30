@@ -40,3 +40,8 @@ android/keystore.properties
 desktop/node_modules/
 desktop/dist/
 desktop/www/
+
+# Tauri desktop build outputs
+src-tauri/target/
+src-tauri/gen/
+target/

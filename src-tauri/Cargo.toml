@@ -1,0 +1,12 @@
+[package]
+name = "eligo"
+version = "1.0.0"
+description = "Eligo - videos, music, podcasts, radio and audiobooks"
+authors = ["Eligo"]
+edition = "2021"
+
+[dependencies]
+tauri = { version = "2", features = ["dialog-all", "fs-all", "notification-all", "tray-all"] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
