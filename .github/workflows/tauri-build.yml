@@ -48,8 +48,8 @@ jobs:
             bundles: rpm
             install_cmd: |
               zypper --non-interactive install -y \
-                curl ca-certificates git pkg-config gcc gcc-c++ make \
-                libopenssl-devel gtk3-devel libwebkit2gtk-4_1-devel \
+                curl ca-certificates git pkgconf-pkg-config gcc gcc-c++ make \
+                libopenssl-devel gtk3-devel 'pkgconfig(webkit2gtk-4.1)' \
                 libayatana-appindicator3-devel librsvg-devel \
                 patchelf file rpm-build fuse
           # Arch: appimage (pacman não é target nativo do Tauri 2)
