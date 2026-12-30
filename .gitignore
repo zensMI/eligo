@@ -45,3 +45,6 @@ desktop/www/
 src-tauri/target/
 src-tauri/gen/
 target/
+
+# Local planning notes: never commit to GitHub
+planos/
