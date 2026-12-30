@@ -6,7 +6,7 @@ authors = ["Eligo"]
 edition = "2021"
 
 [dependencies]
-tauri = { version = "2", features = ["dialog-all", "fs-all", "notification-all", "tray-all"] }
+tauri = { version = "2", features = [] }
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
