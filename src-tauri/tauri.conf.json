@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "identifier": "app.eligo.desktop",
   "build": {
-    "frontendDist": "../app"
+    "frontendDist": "../app",
+    "beforeBuildCommand": "npm run build"
   },
   "app": {
     "windows": [
