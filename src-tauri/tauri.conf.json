@@ -29,7 +29,7 @@
         "depends": ["libwebkit2gtk-4.1-0"]
       },
       "rpm": {
-        "depends": ["webkit2gtk3"]
+        "depends": ["webkit2gtk4.1"]
       }
     }
   }
