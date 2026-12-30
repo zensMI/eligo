@@ -26,6 +26,11 @@ declare var esc: any;
 declare var fmtC: any;
 declare var foot: any;
 declare var grid: any;
+declare var genre: any;
+declare var GENRES: any;
+declare var CREATORS: any;
+declare var subName: any;
+declare var V: any;
 declare var gtNoRec: any;
 declare var GTSignIn: any;
 declare var gtStore: any;
@@ -87,3 +92,291 @@ declare var extVideo: any;
 interface Window {
   [key: string]: any;
 }
+
+// Names still defined in .js files not yet converted to TypeScript (added during bulk conversion).
+declare var A: any;
+declare var aboutPage: any;
+declare var afterRoute: any;
+declare var agoN: any;
+declare var arrows: any;
+declare var art: any;
+declare var ART: any;
+declare var avHTML: any;
+declare var avi: any;
+declare var back: any;
+declare var byGenre: any;
+declare var CH: any;
+declare var CHANNEL_ID: any;
+declare var chGenre: any;
+declare var chHref: any;
+declare var CHIPS: any;
+declare var CHS: any;
+declare var chStrip: any;
+declare var CID: any;
+declare var cidByName: any;
+declare var cidOf: any;
+declare var closeMenu: any;
+declare var closeSheet: any;
+declare var closeThen: any;
+declare var CM: any;
+declare var COLLECTIONS: any;
+declare var collectionsPage: any;
+declare var collRow: any;
+declare var commentList: any;
+declare var commentsBlock: any;
+declare var communityPage: any;
+declare var COMS: any;
+declare var confirmSheet: any;
+declare var CONT: any;
+declare var CR: any;
+declare var creatorBySlug: any;
+declare var creatorPage: any;
+declare var creatorsOf: any;
+declare var creatorsSec: any;
+declare var crItem: any;
+declare var crRefresh: any;
+declare var csSearch: any;
+declare var CUES: any;
+declare var cur: any;
+declare var D: any;
+declare var days: any;
+declare var daysAgo: any;
+declare var deepScore: any;
+declare var diversify: any;
+declare var dotsTo: any;
+declare var down: any;
+declare var dragTo: any;
+declare var editHomePage: any;
+declare var emptyBox: any;
+declare var expand: any;
+declare var FINISHED: any;
+declare var fmtN: any;
+declare var fN: any;
+declare var followingPage: any;
+declare var G: any;
+declare var gAll: any;
+declare var gChips: any;
+declare var gCrSec: any;
+declare var gdot: any;
+declare var genreBody: any;
+declare var genrePage: any;
+declare var genresPage: any;
+declare var genSheet: any;
+declare var gfStart: any;
+declare var GN: any;
+declare var gNewSec: any;
+declare var go: any;
+declare var goNext: any;
+declare var GS: any;
+declare var gSubSec: any;
+declare var GT_CHIPS: any;
+declare var gtCmMap: any;
+declare var GT_DENY: any;
+declare var GT_DESK: any;
+declare var GTEngine: any;
+declare var GT_FLAG: any;
+declare var gtFlagHTML: any;
+declare var GTFX: any;
+declare var gtImpPen: any;
+declare var gtMap: any;
+declare var GTMIX: any;
+declare var GTMusic: any;
+declare var GT_MUSIC: any;
+declare var GTNative: any;
+declare var GT_PATHCARDS: any;
+declare var GT_PATHS: any;
+declare var GTPW: any;
+declare var gtQV: any;
+declare var GTReplay: any;
+declare var GTSafe: any;
+declare var GT_SERIES: any;
+declare var gtShorts: any;
+declare var GT_SRC: any;
+declare var GTSync: any;
+declare var gtUnMore: any;
+declare var GT_UPDATE: any;
+declare var gV: any;
+declare var gVids: any;
+declare var H6BUILD: any;
+declare var hero: any;
+declare var heroGo: any;
+declare var heroStart: any;
+declare var heroSync: any;
+declare var heroT: any;
+declare var hi: any;
+declare var HISTORY: any;
+declare var historyPage: any;
+declare var Hls: any;
+declare var holdT: any;
+declare var home: any;
+declare var idf: any;
+declare var index: any;
+declare var inGx: any;
+declare var inS: any;
+declare var isDeep: any;
+declare var isFol: any;
+declare var isSlopVideo: any;
+declare var keepExt: any;
+declare var KEY: any;
+declare var left: any;
+declare var likeChShelf: any;
+declare var LIVE: any;
+declare var liveCh: any;
+declare var localHits: any;
+declare var looksLikeChannel: any;
+declare var MARK: any;
+declare var META2: any;
+declare var mfyBuild: any;
+declare var mfyShelf: any;
+declare var mfyTile: any;
+declare var mi: any;
+declare var minimize: any;
+declare var mixW: any;
+declare var mkCh: any;
+declare var mkV: any;
+declare var momentShelf: any;
+declare var myAddSec: any;
+declare var myGenresSec: any;
+declare var myVids: any;
+declare var nameSheet: any;
+declare var NAV: any;
+declare var newItems: any;
+declare var newRowHTML: any;
+declare var nextUp: any;
+declare var nf: any;
+declare var nope: any;
+declare var notesPage: any;
+declare var NX: any;
+declare var okV: any;
+declare var openSheet: any;
+declare var OUTSIDE: any;
+declare var P: any;
+declare var panel: any;
+declare var PASS: any;
+declare var pgMy: any;
+declare var pgMyEdit: any;
+declare var pgMyOrg: any;
+declare var pickCard: any;
+declare var pickPool: any;
+declare var picks: any;
+declare var PICKS: any;
+declare var placed: any;
+declare var placesOf: any;
+declare var play: any;
+declare var playlistPage: any;
+declare var PLAYLISTS: any;
+declare var plTile: any;
+declare var plural: any;
+declare var PREF_DEFAULTS: any;
+declare var prevVideo: any;
+declare var PROG: any;
+declare var progSum: any;
+declare var PSC: any;
+declare var PSD: any;
+declare var PSI: any;
+declare var PSK: any;
+declare var psScore: any;
+declare var PST: any;
+declare var qualityScore: any;
+declare var RA: any;
+declare var rateBtns: any;
+declare var re: any;
+declare var REASON: any;
+declare var recentWatched: any;
+declare var refreshSide: any;
+declare var relatedTo: any;
+declare var REPLIES: any;
+declare var resheet: any;
+declare var ripple: any;
+declare var ROOM0: any;
+declare var row: any;
+declare var _rrScroll: any;
+declare var _rrTouch: any;
+declare var RT: any;
+declare var say: any;
+declare var SBSEG: any;
+declare var sec: any;
+declare var seeAll: any;
+declare var seen: any;
+declare var SEEN: any;
+declare var seriesShelf: any;
+declare var setFS: any;
+declare var setMute: any;
+declare var settingsPage: any;
+declare var SH: any;
+declare var shaka: any;
+declare var sheetOn: any;
+declare var SHELF_ORDER: any;
+declare var SHELVES: any;
+declare var shSave: any;
+declare var sim: any;
+declare var simBody: any;
+declare var simCh: any;
+declare var simLoad: any;
+declare var simShelf: any;
+declare var slopOf: any;
+declare var srow: any;
+declare var STORE: any;
+declare var subN: any;
+declare var subPage: any;
+declare var subsText: any;
+declare var T0: any;
+declare var tabs: any;
+declare var taken: any;
+declare var tastePage: any;
+declare var tAtX: any;
+declare var thumb: any;
+declare var toast: any;
+declare var TOK: any;
+declare var tokens: any;
+declare var tokSim: any;
+declare var totalLen: any;
+declare var U: any;
+declare var unCur: any;
+declare var unIds: any;
+declare var upList: any;
+declare var upPool: any;
+declare var urow: any;
+declare var userG: any;
+declare var VD: any;
+declare var VER: any;
+declare var VID0: any;
+declare var videoMenu: any;
+declare var vidsOf: any;
+declare var W: any;
+declare var wantMeta: any;
+declare var watchPage: any;
+declare var welcomePage: any;
+declare var wide: any;
+declare var withTimes: any;
+declare var words: any;
+declare var wre: any;
+declare var youPage: any;
+
+// Loose DOM typing for legacy event handlers.
+interface EventTarget { [key: string]: any; }
+interface Element { [key: string]: any; }
+interface HTMLElement { [key: string]: any; }
+interface HTMLInputElement { [key: string]: any; }
+interface HTMLSelectElement { [key: string]: any; }
+interface HTMLVideoElement { [key: string]: any; }
+interface HTMLAnchorElement { [key: string]: any; }
+interface HTMLImageElement { [key: string]: any; }
+interface HTMLCanvasElement { [key: string]: any; }
+interface SVGElement { [key: string]: any; }
+interface NodeListOf<TNode extends Node> { [key: string]: any; }
+
+// Loose legacy helpers: JavaScript code passes mixed values and custom
+// properties around; keep these permissive while the migration continues.
+interface ObjectConstructor {
+  values<T>(o: any): any[];
+  entries<T>(o: any): [string, any][];
+}
+interface Map<K, V> { [key: string]: any; }
+interface Set<T> { [key: string]: any; }
+interface WeakMap<K extends object, V> { [key: string]: any; }
+interface Navigator { [key: string]: any; }
+interface Event { [key: string]: any; }
+interface Function { [key: string]: any; }
+interface Node { contains(other: any): boolean; }
+interface Element { setAttribute(qualifiedName: string, value: any): void; }

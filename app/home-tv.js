@@ -2,25 +2,31 @@
 /* Home: the Genre TV row, a channel for every genre (yours first, then the one you were last on), just above Made for you.
    A channel you've been watching shows what's on it now; the rest show the genre's own frame. */
 (function () {
-  if (typeof mfyShelf !== 'function') return;
-  const st = () => { try { return JSON.parse(localStorage.getItem('gt.tv.v1') || '{}') || {}; } catch (e) { return {}; } };
-  function tvTile(g, q) {
-    const cur = q && Date.now() - q.at < 12 * 3600e3 && q.cur && vid(q.cur), pic = cur ? cur.id : ART[g.id];
-    const line = cur ? `Now on: ${esc(cur.t)}` : 'Press play and it keeps going';
-    return `<a class="tvt" href="watch.html?list=tv-${g.id}" style="--tv:${g.hue || g.color}" aria-label="${esc(g.name)} TV${cur ? ', now on ' + esc(cur.t) : ''}">`
-      + `<span class="th">${pic ? `<img src="${img(pic)}" alt="" loading="lazy">` : ''}<span class="pl">${I('play', 1)}</span>${cur ? '<span class="oa"><i></i>On air</span>' : ''}</span>`
-      + `<b><i></i>${esc(g.name)}</b><small>${line}</small></a>`;
-  }
-  function tvShelf() {
-    const gs = [...GENRES.filter(g => S.follow.has(g.id)), ...GENRES.filter(g => !S.follow.has(g.id))], q = st();
-    // the channel you were last on comes first
-    gs.sort((a, b) => ((q[b.id] && q[b.id].at) || 0) - ((q[a.id] && q[a.id].at) || 0) || (S.follow.has(b.id) - S.follow.has(a.id)));
-    return `<section class="sec col">${sh('Genre TV', { sub: 'One channel per genre, a different creator each time' })}<div class="plg tvg" style="--k:${Math.max(3, Math.min(5, gs.length))}">${gs.map(g => tvTile(g, q[g.id])).join('')}</div></section>`;
-  }
-  const _m = mfyShelf;
-  mfyShelf = function () { return tvShelf() + _m(); };   // eslint-disable-line no-global-assign
-  const css = document.createElement('style');
-  css.textContent = `
+    if (typeof mfyShelf !== 'function')
+        return;
+    const st = () => { try {
+        return JSON.parse(localStorage.getItem('gt.tv.v1') || '{}') || {};
+    }
+    catch (e) {
+        return {};
+    } };
+    function tvTile(g, q) {
+        const cur = q && Date.now() - q.at < 12 * 3600e3 && q.cur && vid(q.cur), pic = cur ? cur.id : ART[g.id];
+        const line = cur ? `Now on: ${esc(cur.t)}` : 'Press play and it keeps going';
+        return `<a class="tvt" href="watch.html?list=tv-${g.id}" style="--tv:${g.hue || g.color}" aria-label="${esc(g.name)} TV${cur ? ', now on ' + esc(cur.t) : ''}">`
+            + `<span class="th">${pic ? `<img src="${img(pic)}" alt="" loading="lazy">` : ''}<span class="pl">${I('play', 1)}</span>${cur ? '<span class="oa"><i></i>On air</span>' : ''}</span>`
+            + `<b><i></i>${esc(g.name)}</b><small>${line}</small></a>`;
+    }
+    function tvShelf() {
+        const gs = [...GENRES.filter(g => S.follow.has(g.id)), ...GENRES.filter(g => !S.follow.has(g.id))], q = st();
+        // the channel you were last on comes first
+        gs.sort((a, b) => ((q[b.id] && q[b.id].at) || 0) - ((q[a.id] && q[a.id].at) || 0) || (S.follow.has(b.id) - S.follow.has(a.id)));
+        return `<section class="sec col">${sh('Genre TV', { sub: 'One channel per genre, a different creator each time' })}<div class="plg tvg" style="--k:${Math.max(3, Math.min(5, gs.length))}">${gs.map(g => tvTile(g, q[g.id])).join('')}</div></section>`;
+    }
+    const _m = mfyShelf;
+    mfyShelf = function () { return tvShelf() + _m(); }; // eslint-disable-line no-global-assign
+    const css = document.createElement('style');
+    css.textContent = `
 .tvg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--k) - 1) * var(--gap)) / var(--k));overflow-x:auto;scrollbar-width:none}
 .tvg::-webkit-scrollbar{display:none}
 .tvt{display:block;color:inherit;text-decoration:none;min-width:0}
@@ -38,5 +44,5 @@
 @media (hover:hover){.tvt:hover img{transform:scale(1.04)}}
 .tvt:focus-visible{outline:none}.tvt:focus-visible .th{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:720px){.tvg{grid-auto-columns:72%}}`;
-  document.head.appendChild(css);
+    document.head.appendChild(css);
 })();

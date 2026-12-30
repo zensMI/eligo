@@ -20,11 +20,11 @@
         g.subs = rg.subs.map(([sid, name, n]) => [sid, name, n]);
     });
     // videos: the catalog's, with the mock's hand-written lines kept where a video is in both
-    const byId = new Map(V.map(v => [v.id, v]));
-    V.forEach(v => { v.sig = Math.round(v.sig / 3 * 10) / 10; });
+    const byId = new Map(V.map((v) => [v.id, v]));
+    V.forEach((v) => { v.sig = Math.round(v.sig / 3 * 10) / 10; });
     // "On Hacker News 6 times, 620 points" meant nothing to anyone who doesn't read Hacker News: say it plainly
     const plainWhy = w => /Hacker News|points on|online discussions/i.test(w || '') ? '' : w;
-    REAL.videos.forEach(r => {
+    REAL.videos.forEach((r) => {
         r.why = plainWhy(r.why);
         const m = byId.get(r.id);
         // the mock's hand-written "why" lines were invented for the design: the catalog's real reason, or none

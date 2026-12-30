@@ -4,7 +4,7 @@ function notesPage() {
     const all = Object.entries(S.p.notes || {}).flatMap(([id, l]: [string, any]) => l.map(n => ({ ...n, id }))).sort((a, b) => b.at - a.at);
     if (!all.length)
         return ptitle('Notes', 'Press n while a video plays (or use Notes under it) to save a thought at that moment.') + `<div class="col sec"><div class="empty">No notes yet.</div></div>` + foot();
-    const by = new Map();
+    const by = new Map<any, any>();
     all.forEach(n => (by.get(n.id) || by.set(n.id, []).get(n.id)).push(n));
     return ptitle('Notes', `${all.length} note${all.length === 1 ? '' : 's'} on ${by.size} video${by.size === 1 ? '' : 's'} · saved on this device`)
         + `<div class="col">${[...by.entries()].map(([id, l]) => {
@@ -60,7 +60,7 @@ libraryPage = function () {
     return h;
 };
 function loadDownloads() {
-    const row = document.getElementById('dlrow');
+    const row: any = document.getElementById('dlrow');
     if (!row)
         return;
     fetch(`${API}/api/downloads`).then(r => r.json()).then(list => {

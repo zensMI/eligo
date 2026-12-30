@@ -6,7 +6,7 @@
    Results are kept in localStorage, so the next Home opens with them at once; a fresh fetch happens in the background. */
 (function () {
     const KEY = 'gt.live.v1', REFRESH = 3600e3, KEEP = 3 * 86400e3, THIN = 12;
-    let store = {};
+    let store: any = {};
     try {
         store = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
     }
@@ -14,7 +14,7 @@
         store = {};
     }
     const subsOf = g => ((genre(g) || {}).subs || []).map(s => s[0]);
-    const counts = () => { const m = new Map(); for (const v of V) {
+    const counts = () => { const m = new Map<any, any>(); for (const v of V) {
         const k = v.g + '/' + v.s;
         m.set(k, (m.get(k) || 0) + 1);
     } return m; };
@@ -54,7 +54,7 @@
                 continue;
             const liked = subs.map(s => [s, T.sub.get(g + '/' + s) || 0]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).map(x => x[0]);
             const thin = subs.slice().sort((a, b) => (cnt.get(g + '/' + a) || 0) - (cnt.get(g + '/' + b) || 0));
-            const pick = [...new Set([...liked.slice(0, 2), ...thin])].slice(0, 3);
+            const pick = [...new Set<any>([...liked.slice(0, 2), ...thin])].slice(0, 3);
             pick.forEach(s => out.push([g, s, (cnt.get(g + '/' + s) || 0) < THIN]));
         }
         return out.slice(0, 12);

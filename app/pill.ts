@@ -12,7 +12,7 @@
     function slide(row, to, r0, holdFrom) {
         if (live)
             live();
-        const pill = document.createElement('div');
+        const pill: any = document.createElement('div');
         const cs = getComputedStyle(to);
         pill.style.cssText = 'position:fixed;z-index:2147483000;pointer-events:none;background:#fff;mix-blend-mode:difference;'
             + `border-radius:${cs.borderRadius};left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px`;
