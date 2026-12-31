@@ -7,6 +7,16 @@ edition = "2021"
 
 [dependencies]
 tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "gzip"] }
+regex = "1"
+url = "2"
+percent-encoding = "2"
+base64 = "0.22"
+unicode-normalization = "0.1"
+chrono = "0.4"
+tiny_http = "0.12"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
