@@ -44,7 +44,12 @@ jobs:
                 patchelf file rpm-build fuse fuse-libs
           # openSUSE: rpm
           - distro: opensuse-tumbleweed
-            container: opensuse/tumbleweed:latest
+            # openSUSE images do not set PATH in the image env; without it the runner
+            # loses `sh` after the first action (actions/runner#4880).
+            container:
+              image: opensuse/tumbleweed:latest
+              env:
+                PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
             bundles: rpm
             install_cmd: |
               zypper --non-interactive install -y \
