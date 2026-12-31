@@ -41,6 +41,7 @@ desktop/node_modules/
 desktop/dist/
 desktop/www/
 app/node_modules/
+app/dist/
 
 # Tauri desktop build outputs
 src-tauri/target/

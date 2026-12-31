@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "identifier": "app.eligo.desktop",
   "build": {
-    "frontendDist": "../app",
+    "frontendDist": "../app/dist",
     "beforeBuildCommand": "npm run build"
   },
   "app": {
@@ -22,15 +22,28 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["deb", "rpm", "appimage"],
-    "icon": ["icons/icon.png", "icons/eligo.png"],
-    "resources": [],
+    "targets": [
+      "deb",
+      "rpm",
+      "appimage"
+    ],
+    "icon": [
+      "icons/icon.png",
+      "icons/eligo.png"
+    ],
+    "resources": [
+      "../catalog/out/catalog.json"
+    ],
     "linux": {
       "deb": {
-        "depends": ["libwebkit2gtk-4.1-0"]
+        "depends": [
+          "libwebkit2gtk-4.1-0"
+        ]
       },
       "rpm": {
-        "depends": ["webkit2gtk4.1"]
+        "depends": [
+          "webkit2gtk4.1"
+        ]
       }
     }
   }

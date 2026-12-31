@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Eligo web frontend",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node build-dist.mjs",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
