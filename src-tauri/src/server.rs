@@ -12,6 +12,14 @@ use tiny_http::{Header, Request, Response, Server, StatusCode};
 
 const PLAY_TTL: f64 = 4.0 * 3600.0;
 
+type AssetSource = Box<dyn Fn(String) -> Option<Vec<u8>> + Send + Sync>;
+static ASSETS: OnceLock<AssetSource> = OnceLock::new();
+
+/// The desktop app's bundled pages (app/dist), served as a fallback when the app folder is not on disk.
+pub fn set_asset_source<F: Fn(String) -> Option<Vec<u8>> + Send + Sync + 'static>(f: F) {
+    let _ = ASSETS.set(Box::new(f));
+}
+
 struct State {
     play: Mutex<HashMap<String, (f64, Value)>>,
     subs: fastplay::Subs,
@@ -1893,12 +1901,13 @@ fn api_get(req: Request, path: &str, qs: &HashMap<String, String>, remote: &str)
         return proxy(req, &q("u"));
     }
     if path == "/api/signedin" {
-        return respond_json(req, 200, &json!({"signedIn": false, "can": false}));
+        return respond_json(req, 200, &json!({"signedIn": crate::auth::signed_in(), "can": crate::auth::has_app()}));
     }
     if path == "/api/signin" {
-        return respond_json(req, 200, &json!({"ok": false}));
+        return respond_json(req, 200, &crate::auth::start_signin());
     }
     if path == "/api/signout" {
+        crate::auth::signout();
         return respond_json(req, 200, &json!({"ok": true}));
     }
     if path.starts_with("/api/m/") {
@@ -2193,6 +2202,12 @@ fn serve_static(req: Request, path: &str) {
         if alt.exists() && !alt.is_dir() {
             let body = std::fs::read(&alt).unwrap_or_default();
             return respond_bytes(req, 200, body, mime(rel), vec![]);
+        }
+        let key = if rel.is_empty() { "index.html".to_string() } else { rel.trim_start_matches('/').to_string() };
+        if let Some(src) = ASSETS.get() {
+            if let Some(body) = src(key) {
+                return respond_bytes(req, 200, body, mime(&rel), vec![]);
+            }
         }
         return respond_bytes(req, 404, b"not found".to_vec(), "text/plain; charset=utf-8", vec![]);
     }

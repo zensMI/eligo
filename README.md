@@ -11,8 +11,8 @@ Every creator is checked. Signs of slop add points, good signs take some off, an
 ## What it does
 
 - **Video:** Home built from your genres, Feed, Following, Shorts, and a Watch page with SponsorBlock, DeArrow, Return YouTube Dislike, captions, translation and Read (Wikipedia).
-- **Music:** Listen Now, Search, albums, artists, playlists, radio, podcasts, audiobooks, lyrics, Replay, Studio and Listen together.
-- **Your library:** follows, history, playlists, notes, downloads and settings stay on your device. Export and import work offline.
+- **Music:** Listen Now, Search, albums, artists, playlists, radio, podcasts, audiobooks, lyrics (word by word, with an English translation), Replay, Studio and Listen together.
+- **Your library:** follows, history, playlists, notes, downloads and settings stay on your device. Export and import work offline. On the desktop app, an optional YouTube sign-in syncs liked songs, playlists and plays with YouTube Music.
 - **Phone and laptop:** pair the two apps to share your library and control playback with no account.
 
 ## Build from source
