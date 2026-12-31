@@ -1,5 +1,5 @@
 'use strict';
-/* genretube Watch, phone: two small helpers for the approved Watch board (design-lab/watch).
+/* Eligo Watch, phone: two small helpers for the approved Watch board (design-lab/watch).
    - Bookmark in ⋯ uses the player's own bookmark button handler (data-gbm); this only closes the sheet after it.
    - The end-of-video card shows the next video's picture, blurred, behind it (CSS reads --bgi). */
 (function () {

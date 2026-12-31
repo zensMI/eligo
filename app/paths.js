@@ -384,7 +384,7 @@ everything nothing something anything changes change part episode intro introduc
     // everyone). When it refuses, the facts come from Wikidata's ordinary API for half an hour: other servers, whole items
     // (so heavier), the same facts
     const WDA = 'https://www.wikidata.org/w/api.php?', QSK = 'gt.wdqs.down';
-    const wdapi = p => fetchJ(WDA + new URLSearchParams(Object.assign({ format: 'json', origin: '*' }, p)), 'wda', 300, false, { tries: 2, keep: false, headers: { 'Api-User-Agent': 'genretube (https://github.com/Genretube/genretube)' } });
+    const wdapi = p => fetchJ(WDA + new URLSearchParams(Object.assign({ format: 'json', origin: '*' }, p)), 'wda', 300, false, { tries: 2, keep: false, headers: { 'Api-User-Agent': 'eligo (https://github.com/zensMI/eligo)' } });
     const qsOk = () => { try {
         return Date.now() - (+localStorage.getItem(QSK) || 0) > 30 * 6e4;
     }

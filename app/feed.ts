@@ -185,7 +185,7 @@
     const perC: any = {};
     C.filter(([, v]) => (perC[v.cid] = (perC[v.cid] || 0) + 1) <= 8).slice(0, 500).forEach(([sc, v]) => {
       const a = chA[v.cid] || 0;
-      add('C', Object.assign({}, v, { sc, src: 'C', why: FOL.has(v.cid) ? `From <b>${esc(v.ch)}</b>, a channel you follow` : a > .5 ? `More from <b>${esc(v.ch)}</b>, a channel you watch` : `A deep cut in <b>${esc(place(v) || 'genretube')}</b>` }));
+      add('C', Object.assign({}, v, { sc, src: 'C', why: FOL.has(v.cid) ? `From <b>${esc(v.ch)}</b>, a channel you follow` : a > .5 ? `More from <b>${esc(v.ch)}</b>, a channel you watch` : `A deep cut in <b>${esc(place(v) || 'Eligo')}</b>` }));
     });
     E.slice(0, 120).forEach(([sc, v]) => add('E', Object.assign({}, v, { sc, src: 'E', why: `Something different: <b>${esc((GEN[v.g] || {}).n || '')}</b>` })));
     // YouTube's co-watch lists the Watch page saved for each video you opened

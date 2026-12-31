@@ -1,5 +1,5 @@
 'use strict';
-/* genretube Music: Replay. Your listening for a week, a month, a year or all time, and a story of it to share.
+/* Eligo Music: Replay. Your listening for a week, a month, a year or all time, and a story of it to share.
    Music's own Replay page (pStats in music.js) stays there as the fallback; this file draws it when loaded, with the same
    parts plus weeks and years, top albums, your busiest day, and an eight-slide story. Each slide can be shared as a
    picture (1080 x 1920), and the last one is a poster of the whole period.
@@ -47,7 +47,7 @@
     }
     if (P.k !== 'all') { P.prevRaw = P.prevId; if (P.from <= f) P.prevId = ''; }
     P.short = P.k === 'all' ? 'your listening' : P.k === 'w' ? 'your week' : P.k === 'm' ? 'your ' + P.mon : 'your ' + P.y;
-    P.share = P.k === 'all' ? 'My listening on genretube' : P.k === 'w' ? 'My week on genretube' : P.k === 'm' ? `My ${P.mon} on genretube` : `My ${P.y} on genretube`;
+    P.share = P.k === 'all' ? 'My listening on Eligo' : P.k === 'w' ? 'My week on Eligo' : P.k === 'm' ? `My ${P.mon} on Eligo` : `My ${P.y} on Eligo`;
     return P;
   }
 
@@ -326,7 +326,7 @@
   }
   const oneLine = (x, t, maxW) => { if (x.measureText(t).width <= maxW) return t; let l = t; while (l.length > 1 && x.measureText(l + '…').width > maxW) l = l.slice(0, -1); return l.trim() + '…'; };
   function foot(x, P) {
-    x.globalAlpha = .85; x.fillStyle = '#fff'; x.font = '700 38px Inter, sans-serif'; x.textAlign = 'left'; x.fillText('genretube', PADX, H - 96);
+    x.globalAlpha = .85; x.fillStyle = '#fff'; x.font = '700 38px Inter, sans-serif'; x.textAlign = 'left'; x.fillText('Eligo', PADX, H - 96);
     x.globalAlpha = .6; x.font = '600 34px Inter, sans-serif'; x.textAlign = 'right'; x.fillText(P.label, W - PADX, H - 96); x.textAlign = 'left'; x.globalAlpha = 1;
   }
   function heading(x, t) { x.fillStyle = '#fff'; x.globalAlpha = .82; x.font = '700 46px Inter, sans-serif'; x.fillText(t, PADX, 270); x.globalAlpha = 1; }
@@ -389,7 +389,7 @@
     if (!SS) return null;
     const { P, S, ty } = SS, k = K(), c: any = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
     paintBg(x, 'poster'); x.fillStyle = '#fff';
-    x.globalAlpha = .9; x.font = '700 44px Inter, sans-serif'; x.fillText(P.k === 'all' ? 'genretube · All time' : 'genretube · ' + P.label, PADX, 230); x.globalAlpha = 1;
+    x.globalAlpha = .9; x.font = '700 44px Inter, sans-serif'; x.fillText(P.k === 'all' ? 'Eligo · All time' : 'Eligo · ' + P.label, PADX, 230); x.globalAlpha = 1;
     x.font = '800 250px Inter, sans-serif'; x.fillText(Math.round(S.mins).toLocaleString('en-US'), PADX - 10, 500);
     x.font = '650 56px Inter, sans-serif'; x.fillText('minutes of music', PADX, 590);
     // the top three artists' faces
@@ -406,7 +406,7 @@
     const n = fitText(x, ty, W - PADX * 2, 96, 64, 800, 1); x.font = `800 ${n.f}px Inter, sans-serif`; x.fillText(n.ls[0], PADX, 1620);
     x.globalAlpha = .7; x.font = '600 40px Inter, sans-serif';
     x.fillText(`${S.plays.toLocaleString('en-US')} plays · ${S.arts.length.toLocaleString('en-US')} artists · ${S.days} days with music`, PADX, 1700); x.globalAlpha = 1;
-    x.globalAlpha = .85; x.font = '700 38px Inter, sans-serif'; x.fillText('genretube', PADX, H - 96); x.globalAlpha = 1;
+    x.globalAlpha = .85; x.font = '700 38px Inter, sans-serif'; x.fillText('Eligo', PADX, H - 96); x.globalAlpha = 1;
     return c;
   }
   let busy = false;

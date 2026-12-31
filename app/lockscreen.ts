@@ -1,4 +1,4 @@
-/* genretube lock-screen player: the page LockPlayerActivity shows over the keyguard while a song plays.
+/* Eligo lock-screen player: the page LockPlayerActivity shows over the keyguard while a song plays.
    The looks are the ones on the lock-screen design board (design-lab/lock), drawn here with the song that is playing:
    its words and timing come from what the Music page already sends for the widgets, its picture and play state from
    the playing-now notification. All of it arrives through window.GTLock (LockPlayerActivity.Bridge); nothing here

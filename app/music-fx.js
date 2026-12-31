@@ -1,4 +1,4 @@
-/* genretube Music: the sound engine. The song's <audio> runs through Web Audio on this phone:
+/* Eligo Music: the sound engine. The song's <audio> runs through Web Audio on this phone:
    volume levelling (YouTube's own loudness figure for each song), a 10-band equaliser, reverb, pitch, fades,
    crossfades between songs, and a meter the players use to pulse on the beat. Nothing leaves the phone.
    The graph is made only once a setting that needs it is on (FX.enabled, set by music.js), and never torn down;

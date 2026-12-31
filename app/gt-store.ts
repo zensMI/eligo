@@ -12,7 +12,7 @@ window.gtStore = (function () {
       const d: any = document.createElement('div');
       d.setAttribute('role', 'alert');
       d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:84px;z-index:2147483000;padding:12px 14px;border-radius:12px;background:#5b1f1f;color:#fff;font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)';
-      d.textContent = 'genretube couldn’t save your library: the app’s storage on this device is full. Settings › History and data › Export keeps a copy.';
+      d.textContent = 'Eligo couldn’t save your library: the app’s storage on this device is full. Settings › History and data › Export keeps a copy.';
       d.onclick = () => d.remove();
       document.body.appendChild(d);
       setTimeout(() => d.remove(), 12000);
@@ -32,7 +32,7 @@ window.gtStore = (function () {
   return { set };
 })();
 
-// Channels genretube never suggests or shows (Feed, Up next, "Channels like", Shorts), whatever YouTube recommends:
+// Channels Eligo never suggests or shows (Feed, Up next, "Channels like", Shorts), whatever YouTube recommends:
 // hate groups and repeated fake news, from the list published with the verdict file on GitHub (the slop judge
 // downloads it at most once a day and keeps the ids here). Ordinary politics, from any side, is not on it.
 // where you were, with the #part (a search, a channel, a genre). The pages send no referrer (and a referrer drops
@@ -52,7 +52,7 @@ window.GT_DENY = new Set<any>((() => { try { return (JSON.parse(localStorage.get
 // conviction, or a very large channel with some false claims), 's' a state-media label, 'n' no label (softer
 // pseudoscience: kept out of suggestions only). {cid: [k, why, source url]}
 window.GT_FLAG = new Map<any, any>((() => { try { const o = JSON.parse(localStorage.getItem('gt.flag.v1')) || {}; return Object.entries(o).filter(([c, x]) => /^UC[\w-]{22}$/.test(c) && Array.isArray(x) && /^[wsn]$/.test(x[0])); } catch (e) { return []; } })());
-// true when genretube should not suggest this channel (Feed, Up next, Channels like this, Shorts)
+// true when Eligo should not suggest this channel (Feed, Up next, Channels like this, Shorts)
 window.gtNoRec = (cid, followed) => GT_DENY.has(cid) || (!followed && GT_FLAG.has(cid));
 // the label shown on its channel page and under its videos, or '' (only https sources are linked)
 window.gtFlagHTML = cid => {

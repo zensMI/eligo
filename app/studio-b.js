@@ -1,5 +1,5 @@
 'use strict';
-/* genretube Music, Studio part B (approved board design-lab/music/makers.html): Mixtapes, Blend by code, Song chain,
+/* Eligo Music, Studio part B (approved board design-lab/music/makers.html): Mixtapes, Blend by code, Song chain,
    Crate digging, Guess the song and Energy arc. Plugs into music-studio.js (GTStudio.add / page / data); its look is
    studio-b.css, copied from the board (classes prefixed k-).
    Sharing between phones needs no server: a tape or a taste is packed into the link or code itself. A short code
@@ -392,7 +392,7 @@
             addFriend(readTaste(o));
             return;
         }
-        toast('That is not a tape or a code from genretube');
+        toast('That is not a tape or a code from Eligo');
     }
     // join someone's room by its code: they send their tape or taste back
     function joinFor(rc) {
@@ -662,7 +662,7 @@
       <div class="k-ab">${box('from', c.from)}${box('to', c.to)}</div>
       <div class="k-segs" style="margin-top:10px" data-o="mode"><button class="${c.mode === 'scenic' ? '' : 'k-on'}" data-cm="short">Shortest</button><button class="${c.mode === 'scenic' ? 'k-on' : ''}" data-cm="scenic">Scenic</button></div>
       <div class="k-hl"></div>
-      <div class="k-chain" data-o="chain">${c.path && c.from && c.to ? chainRows(c.path) : `<p class="k-shs">${c.from ? 'Now pick where it ends.' : 'Pick two artists. genretube finds the artists between them.'}</p>`}</div>
+      <div class="k-chain" data-o="chain">${c.path && c.from && c.to ? chainRows(c.path) : `<p class="k-shs">${c.from ? 'Now pick where it ends.' : 'Pick two artists. Eligo finds the artists between them.'}</p>`}</div>
       ${c.path ? dock(dbtn('Play the chain', 'cplay', 'play', 1), dbtn('Again', 'cagain', 'shuf')) : ''}`;
         $$('[data-o=mode] button', main).forEach(b => b.onclick = () => { $$('[data-o=mode] button', main).forEach(x => x.classList.toggle('k-on', x === b)); c.mode = b.dataset.cm; S.save(); if (c.from && c.to)
             runChain(tok, main); });
@@ -1401,7 +1401,7 @@
             b.innerHTML = I('check') + 'Kept';
         },
         bcode: () => blendCode(), bshow: () => blendCode(), benter: () => M.sheet(`<div class="sbx"><h3>Enter a code</h3><p class="k-shs">A GT- code from their screen, or the link they sent.</p>${nameField()}<form class="k-open" data-sbf="topen"><input class="inp" placeholder="GT-48K2Q7" autocomplete="off" spellcheck="false"><button class="k-go" type="submit">Open</button></form></div>`),
-        blink: async (b) => { takeName(); const code = await pack(myTaste()); share(`My taste code for a genretube Blend\n${SITE}blend#${code}`); },
+        blink: async (b) => { takeName(); const code = await pack(myTaste()); share(`My taste code for an Eligo Blend\n${SITE}blend#${code}`); },
         broom: () => blendRoom(),
         bpick: b => { B().cur = +b.dataset.i; S.save(); M.render(); },
         bplay: () => { const el = $(`.sb8 [data-k="${($('.sb8') || {}).dataset.k}"][data-i="0"]`); if (el)

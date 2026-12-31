@@ -1,4 +1,4 @@
-/* genretube Watch, phone: the approved Watch board (design-lab/watch, 24 Dec). Loaded after vui.css on Watch only.
+/* Eligo Watch, phone: the approved Watch board (design-lab/watch, 24 Dec). Loaded after vui.css on Watch only.
    Looks only: every class name and id stays, so the laptop app reads and restyles the same markup.
    Rules sit under [data-pv=watch] inside the phone width; the laptop's wide layout is untouched. */
 /* new rows that only the phone shows */

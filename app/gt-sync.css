@@ -1,4 +1,4 @@
-/* genretube: Settings › Phone and laptop (gt-sync.js). Pure black, rows divided by hairlines, no cards. */
+/* Eligo: Settings › Phone and laptop (gt-sync.js). Pure black, rows divided by hairlines, no cards. */
 .gts-lock,.gts-lock body{overflow:hidden!important}
 .gts-ov{position:fixed;inset:0;z-index:2147482000;background:#000;color:#f2f2f2;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   font:14px/1.45 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;animation:gts-in .32s cubic-bezier(.16,1,.3,1)}

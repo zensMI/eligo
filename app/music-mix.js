@@ -1,4 +1,4 @@
-/* genretube Music: Automix. When one song runs into the next, the two are mixed the way a DJ would, instead of a plain
+/* Eligo Music: Automix. When one song runs into the next, the two are mixed the way a DJ would, instead of a plain
    crossfade. Both songs are listened to first (tempo, beats and bars, where the sound really starts and ends, how loud
    each part is, where the singing is), then the moment the first song can leave and the second can come in is picked,
    and the handover is played on the Web Audio clock, to the sample.

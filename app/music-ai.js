@@ -1,4 +1,4 @@
-/* genretube Music: the public list of known AI-made music acts, for "Keep AI-made music out" (gt-music.js reads it).
+/* Eligo Music: the public list of known AI-made music acts, for "Keep AI-made music out" (gt-music.js reads it).
    Only acts whose music is AI-made by their own word, their creator's word, or credible press reporting, each with a source.
    ids: the act's YouTube Music channel (checked 24 Dec 2026). name: true means the exact name alone is distinctive enough
    to match; false means only the channel id matches (a real person may share the name).

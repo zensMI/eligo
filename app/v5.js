@@ -1,6 +1,6 @@
 'use strict';
-/* genretube round 5. Loaded after v4.js.
-   1. Automatic slop check: every channel the app shows that genretube has not checked yet is checked in the
+/* Eligo round 5. Loaded after v4.js.
+   1. Automatic slop check: every channel the app shows that Eligo has not checked yet is checked in the
       background. Cards from channels that fail get a "Likely slop" badge (badge only: nothing is blocked).
       Videos YouTube itself labels "Made with AI" get a badge too. */
 // ---------- 1. automatic slop check ----------
@@ -245,7 +245,7 @@ function loadDiscovered() {
         list.forEach(m => {
             if (CREATORS.some(c => c.id === m.id))
                 return;
-            (m.videos || []).forEach(x => { const v = extVideo({ ...x, ch: m.name, cid: m.id, g: m.g, s: x.s || m.s }, { why: 'Found by genretube and passed the slop check', ext: false, disc: true, sig: 1 + (m.score || 0) / 2 }); v.ext = false; });
+            (m.videos || []).forEach(x => { const v = extVideo({ ...x, ch: m.name, cid: m.id, g: m.g, s: x.s || m.s }, { why: 'Found by Eligo and passed the slop check', ext: false, disc: true, sig: 1 + (m.score || 0) / 2 }); v.ext = false; });
             CREATORS.push({ name: m.name, g: m.g, n: (m.videos || []).length, note: 'Discovered: passed the slop check', id: m.id, disc: true });
             CREATOR_INFO[m.name] = { g: m.g, n: (m.videos || []).length, note: 'Discovered: passed the slop check' };
             if (typeof CHANNEL_ID !== 'undefined')
@@ -277,7 +277,7 @@ function likeChShelf() {
     return `<section class="sec col">${sh('Channels like the ones you follow', { sub: `From ${followed.map(x => x[0]).join(', ')}` })}<ul class="siml two">${out.slice(0, 8).map(simItem).join('')}</ul></section>`;
 }
 // ---------- 3. Up next never runs out ----------
-// For you = genretube's own picks, then YouTube's related videos for this video (slop-filtered, long-form only).
+// For you = Eligo's own picks, then YouTube's related videos for this video (slop-filtered, long-form only).
 // Every list grows by 12 as you scroll; autoplay takes the first one, so it keeps going.
 const REL = {}; // video id -> { state, list: [video] }
 function relLoad(w) {
@@ -711,16 +711,16 @@ document.addEventListener('click', e => {
     if (e.target.closest('[data-nexport]')) {
         const by = new Map();
         allNotes().forEach(n => (by.get(n.id) || by.set(n.id, []).get(n.id)).push(n));
-        const md = '# genretube notebook\n\n' + [...by.entries()].map(([id, l]) => {
+        const md = '# Eligo notebook\n\n' + [...by.entries()].map(([id, l]) => {
             const v = vid(id) || { t: l[0].title || id, ch: l[0].ch || '' };
             return `## ${v.t}\n${v.ch ? `*${v.ch}* · ` : ''}https://youtu.be/${id}\n\n` + l.sort((a, b) => a.t - b.t).map(n => `- [${clock(Math.floor(n.t || 0))}](https://youtu.be/${id}?t=${Math.floor(n.t || 0)}) ${n.kind === 'wiki' ? `(Wikipedia: ${n.src}) ` : n.kind === 'recap' ? '(Recap) ' : ''}${n.x.replace(/\n/g, '\n  ')}`).join('\n');
         }).join('\n\n') + '\n';
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
-        a.download = 'genretube-notebook.md';
+        a.download = 'eligo-notebook.md';
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-        snack('Exported genretube-notebook.md');
+        snack('Exported eligo-notebook.md');
     }
 });
 document.addEventListener('input', e => {
@@ -865,7 +865,7 @@ function mfyBuild() {
     }
     // a playlist is for watching: no trailers, specials, announcements, Q&As, livestreams or channel news
     const FILLER = /\b(trailer|teaser|announcement|announcing|q ?& ?a|ama|livestream|live stream|stream vod|channel update|update video|merch|patreon|giveaway|christmas special|merry christmas|holiday special|i wrote a book|my book|book tour|podcast|bloopers|outtakes|behind the scenes|subscriber special|\d+[km]? subscribers|1m on youtube|we're back|hiatus|apology|sponsor|answers your questions|your questions answered|channel updates?|thanks for 20\d\d|year in review|state of the channel)\b/i;
-    // and no bait: a list genretube recommends should not shout
+    // and no bait: a list Eligo recommends should not shout
     const BAIT = /\b(won'?t show|don'?t want you|suck|sucks|debunked|terrifying|insane|shocking|you won'?t believe|exposed|destroyed|gone wrong|must watch|mind[- ]blowing|terrible human( being)?|worst person|is a fraud)\b/i;
     // close to what you watched: rare words shared with your history (Rome, Caesar, Empire...) lift a video in your mixes
     const HW = new Map();
@@ -885,7 +885,7 @@ function mfyBuild() {
     const fresh = v => 1.4 * sj(v.id) - (prev.has(v.id) ? 2.5 : 0);
     const lists = [];
     const mk = (key, name, desc, vs, g, s) => { if (vs.length >= 4)
-        lists.push({ key, name, desc, g: g || vs[0].g, s: s || vs[0].s, by: 'genretube, for you', mfy: true, ids: vs.map(v => v.id) }); };
+        lists.push({ key, name, desc, g: g || vs[0].g, s: s || vs[0].s, by: 'Eligo, for you', mfy: true, ids: vs.map(v => v.id) }); };
     topSubs.slice(0, 2).forEach((k, i) => {
         const [g, s] = k.split('/');
         mk('mfy-mix' + i, `${subName(g, s)} mix`, 'The best of what you keep coming back to, one per creator', diversify(pool.filter(v => v.g === g && v.s === s).sort((a, b) => (b.sig + .4 * near(b) + fresh(b)) - (a.sig + .4 * near(a) + fresh(a))), 8, { perCh: 1, strict: true }), g, s);
@@ -927,7 +927,7 @@ function mfyTile(L) {
     return `<article class="plt mfy"><a class="th mos" href="#watch/${ids[0]}/${L.key}" tabindex="-1" aria-hidden="true">${mosaic}<span class="cnt">${I('play', 1)}${ids.length} videos · ${totalLen(ids)}</span></a>
     <h3><a href="#list/${L.key}">${esc(L.name)}</a></h3><p>${esc(L.desc)}</p><p class="pcn">${ids.length} videos · ${totalLen(ids)}</p></article>`;
 }
-SHELVES.mfy = ['Made for you', 'Playlists genretube puts together from what you watch, new every 6 hours'];
+SHELVES.mfy = ['Made for you', 'Playlists Eligo puts together from what you watch, new every 6 hours'];
 SHELVES.series = ['Series to binge', 'Multi-part videos, kept in order'];
 SHELVES.moment = ['A pick for right now', 'Changes with the time of day'];
 ['moment', 'mfy', 'series'].forEach((k, i) => { if (!S.p.order.includes(k)) {

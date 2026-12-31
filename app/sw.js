@@ -1,4 +1,4 @@
-// genretube service worker: makes the app installable and opens the last-seen pages when the server is out of reach.
+// Eligo service worker: makes the app installable and opens the last-seen pages when the server is out of reach.
 // Network first for everything, so new catalog data and code show up at once; the cache is only a fallback.
 // Video streams and /api/ answers are never cached here (they change, and media is large).
 const CACHE = 'gt-shell-v1';

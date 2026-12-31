@@ -440,7 +440,7 @@ function channelPage(cid, tab = 'home', arg) {
   const base = inCat ? `#creator/${slug(name)}` : `#channel/${cid}`;
   const f = S.creators.has(name), subs = d.subs || m.subs, nv = d.nv || m.nv, handle = d.handle || m.handle, banner = d.banner || m.banner, ver = d.verified || m.verified;
   const chk = d.check || (inCat ? { verdict: 'passed', g: inCat.g } : null);
-  const status = chk ? (chk.verdict === 'passed' ? `<a class="sb ok" href="#genre/${chk.g}">${I('check')}In genretube · ${esc(genre(chk.g).name)}</a>` : `<a class="sb bad" href="#check/${cid}">Likely slop · ${esc(chk.why || 'failed the check')}</a>`) : `<a class="sb" href="#check/${cid}">Not checked · check it</a>`;
+  const status = chk ? (chk.verdict === 'passed' ? `<a class="sb ok" href="#genre/${chk.g}">${I('check')}In Eligo · ${esc(genre(chk.g).name)}</a>` : `<a class="sb bad" href="#check/${cid}">Likely slop · ${esc(chk.why || 'failed the check')}</a>`) : `<a class="sb" href="#check/${cid}">Not checked · check it</a>`;
   const desc = d.desc || (inCat && (CREATOR_INFO[name] || {}).note) || '';
   const head = `<section class="ych">${banner ? `<div class="ybn"><img src="${esc(banner)}" alt="" referrerpolicy="no-referrer"></div>` : ''}<div class="ychi col">${avHTML(name, cid, 'xl')}
       <div class="ycht"><h1>${esc(name)}${ver ? VER : ''}</h1><p class="ycm">${[handle ? `<b>${esc(handle)}</b>` : '', subsText(subs), nv ? `${fmtN(nv)} videos` : ''].filter(Boolean).join(' · ')}</p>
@@ -467,16 +467,16 @@ function channelPage(cid, tab = 'home', arg) {
     const info = CREATOR_INFO[name] || {};
     const pls = inCat ? placesOf(name) : [], plText = pls.map(([g2, ss]) => genre(g2).name + (ss.length ? ' › ' + ss.map(x => subName(g2, x)).join(', ') : '')).join('; ');
     body = `<div class="about2"><section class="sec"><h2 class="h2">Description</h2><p class="lead ycdesc">${desc ? linkify2(desc) : 'No description.'}</p>${d.links ? `<p class="cnt">Links: ${esc(d.links)}</p>` : ''}
-      ${inCat && (info.passed || inCat.passed) ? `<h2 class="h2">Why it’s on genretube</h2><ul class="ckr">${(info.passed || inCat.passed || []).map(x => `<li class="ok"><span>${esc(x)}</span></li>`).join('')}</ul>` : ''}</section>
+      ${inCat && (info.passed || inCat.passed) ? `<h2 class="h2">Why it’s on Eligo</h2><ul class="ckr">${(info.passed || inCat.passed || []).map(x => `<li class="ok"><span>${esc(x)}</span></li>`).join('')}</ul>` : ''}</section>
       ${panel('', srow('Subscribers', null, `<span class="tv num">${subs ? fmtN(subs) : '—'}</span>`) + srow('Videos', null, `<span class="tv num">${nv ? fmtN(nv) : '—'}</span>`) + (handle ? srow('Handle', null, `<span class="tv">${esc(handle)}</span>`) : '')
-        + (inCat ? srow('On genretube in', plText || 'Nowhere yet', `<button class="btn g sm" data-dlg="place" data-ch="${esc(name)}">${I('edit')}Edit</button>`) : srow('Slop check', null, `<a class="btn g sm" href="#check/${cid}">${chk ? 'See result' : 'Check now'}</a>`))
+        + (inCat ? srow('On Eligo in', plText || 'Nowhere yet', `<button class="btn g sm" data-dlg="place" data-ch="${esc(name)}">${I('edit')}Edit</button>`) : srow('Slop check', null, `<a class="btn g sm" href="#check/${cid}">${chk ? 'See result' : 'Check now'}</a>`))
         + `<a class="lrow" href="https://www.youtube.com/channel/${cid}" target="_blank" rel="noopener"><span class="lt"><b>Open on YouTube</b><span>youtube.com</span></span>${I('ext')}</a>`)}</div>`;
   } else {
     const cat = inCat ? vidsOf(name).filter(v => ok(v) && !v.ext).sort((a, b) => b.sig - a.sig).slice(0, 4) : [];
     const L = c.lists.latest, pop = c.state === 'done' ? chList(cid, 'popular') : null;
     const latest = L ? L.videos.slice(0, 12).map(r => chVideo(r, cid, name, gid)) : [];
     const popular = pop && pop.videos ? pop.videos.slice(0, 12).map(r => chVideo(r, cid, name, gid)) : [];
-    body = (cat.length ? `<section class="sec">${sh('Most recommended', { sub: 'What genretube viewers point to first' })}${grid(cat, { noGenre: true, why: true })}</section>` : '')
+    body = (cat.length ? `<section class="sec">${sh('Most recommended', { sub: 'What Eligo viewers point to first' })}${grid(cat, { noGenre: true, why: true })}</section>` : '')
       + `<section class="sec">${sh('Latest uploads', { href: base + '/videos', end: arrows })}${c.state === 'loading' ? loadingBox : latest.length ? `<div class="row">${latest.map(v => card(v, { noGenre: true })).join('')}</div>` : emptyBox('No uploads found.')}</section>`
       + (popular.length ? `<section class="sec">${sh('Popular', { href: base + '/videos', end: arrows })}<div class="row">${popular.map(v => card(v, { noGenre: true })).join('')}</div></section>` : '')
       + simShelf(cid, name, base);
@@ -521,7 +521,7 @@ const SF_DEF: any = { type: 'all', date: '', len: '', sort: '', slop: 'show' };
 function sKey(q, f) { return [q.toLowerCase(), f.date, f.len, f.sort].join('|'); }
 function slopOf(x) { return (x.check && x.check.verdict !== 'passed') || (!x.check && !!x.flag); }
 function srBadge(r) {
-  if (r.check && r.check.verdict === 'passed') return `<span class="sb ok">${I('check')}In genretube</span>`;
+  if (r.check && r.check.verdict === 'passed') return `<span class="sb ok">${I('check')}In Eligo</span>`;
   if (r.check) return `<span class="sb bad">Likely slop · ${esc(r.check.why || 'failed the check')}</span>`;
   if (r.flag) return `<span class="sb bad">Likely slop · ${esc(r.flag)}</span>`;
   if (r.bait > .4) return `<span class="sb warn">Bait-style title</span>`;
@@ -541,14 +541,14 @@ function chCard(c) {
   if (c.av) { META2[c.id] = Object.assign(META2[c.id] || {}, { av: c.av, subs: c.subs, handle: c.handle, verified: c.verified, name: c.name }); }
   const cat = CREATORS.find(x => x.id === c.id), href = cat ? '#creator/' + slug(cat.name) : '#channel/' + c.id;
   const f = S.creators.has(c.name);
-  const st = c.check ? (c.check.verdict === 'passed' ? `<span class="sb ok">${I('check')}In genretube · ${esc(genre(c.check.g).name)}</span>` : `<span class="sb bad">Likely slop · ${esc(c.check.why || 'failed')}</span>`) : c.flag ? `<span class="sb bad">Likely slop · ${esc(c.flag)}</span>` : `<a class="sb" href="#check/${c.id}">Not checked · check it</a>`;
+  const st = c.check ? (c.check.verdict === 'passed' ? `<span class="sb ok">${I('check')}In Eligo · ${esc(genre(c.check.g).name)}</span>` : `<span class="sb bad">Likely slop · ${esc(c.check.why || 'failed')}</span>`) : c.flag ? `<span class="sb bad">Likely slop · ${esc(c.flag)}</span>` : `<a class="sb" href="#check/${c.id}">Not checked · check it</a>`;
   return `<article class="ysc"><a class="yscav" href="${href}">${avHTML(c.name, c.id, 'xl')}</a><div class="ysct"><h3><a href="${href}">${esc(c.name)}</a>${c.verified ? VER : ''}</h3><p class="st">${[c.handle, subsText(c.subs)].filter(Boolean).map(esc).join(' · ')}</p>${c.desc ? `<p class="snip">${esc(c.desc)}</p>` : ''}<p class="sbl">${st}</p></div>
     <button class="btn ${f ? 'g' : 'w'}" data-fcr="${esc(c.name)}" data-fcid="${c.id}" data-rr aria-pressed="${f}">${f ? 'Following' : 'Follow'}</button></article>`;
 }
 const inGT = c => (c.check && c.check.verdict === 'passed') || CREATORS.some(x => x.id === c.id);
 const exactCh = (c, q) => { const qa = q.toLowerCase().replace(/\s+/g, ''); return c.name.toLowerCase().replace(/\s+/g, '') === qa || (c.handle || '').toLowerCase() === '@' + qa; };
 function rankChannels(list, q) {
-  // channels nobody watches (under 10K subscribers) are left out unless they are in genretube
+  // channels nobody watches (under 10K subscribers) are left out unless they are in Eligo
   return list.filter(c => inGT(c) || (c.subs || 0) >= 10000)
     .map(c => [c, (inGT(c) ? 1e12 : 0) + (exactCh(c, q) ? 1e11 : 0) - (slopOf(c) ? 1e13 : 0) + (c.subs || 0)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
 }
@@ -587,7 +587,7 @@ searchPage = function (q) {   // eslint-disable-line no-global-assign
   const loading = `<div class="sload"><span class="spin2"></span>Searching YouTube…</div>`;
   const local = !f.date && !f.sort ? localHits(q).slice(0, 8) : [];
   const cpart = f.type !== 'videos' && (f.type === 'channels' ? chans.length : topChannels(chans, q).length) ? `<section class="sec ysc-l">${f.type === 'all' ? '' : sh('Channels', { sub: `${chans.length} found · tiny and slop channels are left out` })}${(f.type === 'channels' ? chans : topChannels(chans, q)).map(chCard).join('')}${f.type === 'all' && chans.length > topChannels(chans, q).length ? `<button class="lnk" data-sf="type" data-val="channels">All ${chans.length} channels${I('chevR')}</button>` : ''}</section>` : (f.type === 'channels' ? (CR.state === 'loading' ? loading : emptyBox('No channels found.')) : '');
-  const lpart = f.type !== 'channels' && local.length ? `<section class="sec">${sh('From genretube', { sub: 'Already in the catalog', end: arrows })}<div class="row">${local.map(v => card(v)).join('')}</div></section>` : '';
+  const lpart = f.type !== 'channels' && local.length ? `<section class="sec">${sh('From Eligo', { sub: 'Already in the catalog', end: arrows })}<div class="row">${local.map(v => card(v)).join('')}</div></section>` : '';
   const vpart = f.type !== 'channels' ? `<section class="sec">${R.state === 'loading' ? loading : R.state === 'error' ? emptyBox(`YouTube search failed: ${esc(R.error)}`, `<button class="btn g" data-sretry>Try again</button>`) : shown.length ? `<div class="slist">${shown.map(srRow).join('')}</div>` : emptyBox('Nothing long-form for this. Try other words or fewer filters.')}
       ${R.next && R.state === 'done' ? `<div class="morebar" id="smore"><button class="btn g" data-smore>${R.more ? 'Loading…' : 'More results'}</button></div>` : ''}
       ${slop.length && f.slop === 'hide' ? `<p class="cnt">${slop.length} result${slop.length === 1 ? '' : 's'} from slop channels hidden · <button class="lnk" data-sf="slop" data-val="show">Show them</button></p>` : ''}</section>` : '';
@@ -707,14 +707,14 @@ async function importPlaylist() {
 }
 function exportBackup() {
   const blob = new Blob([JSON.stringify({ app: 'genretube', v: 1, at: new Date().toISOString(), data: JSON.parse(localStorage.getItem(STORE) || '{}') }, null, 1)], { type: 'application/json' });
-  const a: any = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `genretube-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+  const a: any = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `eligo-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000); snack('Backup saved to your Downloads folder');
 }
 async function importBackup() {
   const f = await pickFile('.json,application/json'); if (!f) return;
   try {
     const j2 = JSON.parse(await (f as any).text()), data = j2.data || j2;
-    if (!data || !data.p) throw new Error('not a genretube backup');
+    if (!data || !data.p) throw new Error('not an Eligo backup');
     if (!confirm('Replace everything on this device with this backup?')) return;
     localStorage.setItem(STORE, JSON.stringify(data)); location.reload();
   } catch (err) { snack(`Couldn’t read that file: ${esc(err.message || err)}`); }
@@ -732,7 +732,7 @@ async function importTakeout() {
     if (cat) { S.creators.add(cat.name); inCat++; } else if (title) { S.creators.add(title); S.p.chIds[title] = id; other++; }
   });
   save(); FEED.at = 0; location.hash = '#following';
-  setTimeout(() => snack(`Imported ${inCat + other} subscriptions: ${inCat} already in genretube, ${other} followed straight from YouTube`), 80);
+  setTimeout(() => snack(`Imported ${inCat + other} subscriptions: ${inCat} already in Eligo, ${other} followed straight from YouTube`), 80);
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-fake]'); if (!t) return;
@@ -740,7 +740,7 @@ document.addEventListener('click', e => {
   if (f === 'Link copied') { const u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => snack('Link copied'), () => prompt('Copy this link', u)); return; }
   if (f.startsWith('Paste a YouTube playlist')) { importPlaylist(); return; }
   if (f.startsWith('Exported')) { exportBackup(); return; }
-  if (f.startsWith('Choose a genretube backup')) { importBackup(); return; }
+  if (f.startsWith('Choose an Eligo backup')) { importBackup(); return; }
   if (f.startsWith('Choose subscriptions.csv')) { importTakeout(); return; }
 }, true);
 

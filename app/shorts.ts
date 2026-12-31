@@ -2,7 +2,7 @@
 /* Shorts: works like YouTube's Shorts player. Swipe up for the next one; tap to pause, double tap to like, hold an edge for 2x, hold the middle to see the
    video alone,
    drag the bar to seek; Like, Dislike, Comments, Share and More on the right; the creator with Follow, the title (tap
-   for the description) and, from genretube, one long video by the same creator at the bottom.
+   for the description) and, from Eligo, one long video by the same creator at the bottom.
    Only from channels that passed the slop check (or that you follow), with the daily limit always in sight. At the
    limit: once a day "5 more", otherwise back to Home or change the limit. */
 (() => {
@@ -292,7 +292,7 @@
   function more(s) {
     const x = L.find(y => y.id === s.dataset.id) || {};
     openSheet('', `<button class="it" data-a="ni">${I('no')}<span>Not interested<small>Fewer Shorts like this</small></span></button>
-      ${x.cid ? `<button class="it" data-a="mutech">${I('block')}<span>Don’t show ${esc(x.ch || 'this channel')}<small>Hidden everywhere in genretube</small></span></button>` : ''}
+      ${x.cid ? `<button class="it" data-a="mutech">${I('block')}<span>Don’t show ${esc(x.ch || 'this channel')}<small>Hidden everywhere in Eligo</small></span></button>` : ''}
       <button class="it" data-a="desc">${I('info')}<span>Description</span></button>
       <a class="it" href="https://www.youtube.com/shorts/${s.dataset.id}" target="_blank" rel="noopener">${I('open')}<span>Open on YouTube</span></a>`);
   }

@@ -1,4 +1,4 @@
-/* genretube: settings search, the same on every settings page (Music's settings, Video's Settings, the Windows app's
+/* Eligo: settings search, the same on every settings page (Music's settings, Video's Settings, the Windows app's
    Settings). It answers as you type, forgives typos ("crosfade", "equalizer") and knows other words for things
    ("battery" finds the black theme, "ads" finds the sponsor skips). The rows it finds are the real rows, so a switch
    works right there. Enter, or a tap on a section's name, goes to the setting on the full page and lights it up for a

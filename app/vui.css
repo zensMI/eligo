@@ -1,4 +1,4 @@
-/* genretube Video, premium layer. Tokens, type scale and motion copied from the approved Music board
+/* Eligo Video, premium layer. Tokens, type scale and motion copied from the approved Music board
    (mocks/music2/mock.css): AMOLED black, Inter, hairline cards, white pill for the main action, springs on touch,
    settle on arrival. Loaded last on Home, Watch, Feed, Following and Shorts; page rules sit under html[data-pv=...].
    Only transform and opacity animate. vui.js adds the reveal classes and the ambient colour. */

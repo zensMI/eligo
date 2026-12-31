@@ -90,7 +90,7 @@
         const f = document.createElement('iframe');
         // out of sight by visibility, not display: a frame that isn't laid out loses its scroll place
         f.className = 'vt off';
-        f.title = 'genretube';
+        f.title = 'Eligo';
         f.dataset.tab = tab;
         f.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write; web-share');
         f.allowFullscreen = true;

@@ -44,7 +44,7 @@ let W, CUES = [], SBSEG = [], CM = { count: '', list: [] }, NX: any = {}, VD: an
 
 (async function boot() {
   const box: any = document.getElementById('app');
-  const fail = msg => { const e = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); box.innerHTML = `<div class="wfail"><h1>This video didn’t load</h1><p>${e(msg)}</p><p><a href="#" onclick="location.reload();return false">Try again</a> · <a href="home.html">Back to genretube</a></p></div>`; };
+  const fail = msg => { const e = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); box.innerHTML = `<div class="wfail"><h1>This video didn’t load</h1><p>${e(msg)}</p><p><a href="#" onclick="location.reload();return false">Try again</a> · <a href="home.html">Back to Eligo</a></p></div>`; };
   if (!/^[\w-]{11}$/.test(VID0)) { fail('The link has no video in it.'); return; }
   // keep the page's own placeholder: it already shows the video's picture (rebuilding it here dropped the picture, #47.7)
   if (!box.querySelector('.wload')) box.innerHTML = '<div class="wload"><div class="wload-p" style="background:url(https://i.ytimg.com/vi/' + VID0 + '/hqdefault.jpg) center/cover no-repeat,url(https://i.ytimg.com/vi/' + VID0 + '/hq720.jpg) center/cover no-repeat #111"></div><div class="wload-l"></div><div class="wload-l s"></div></div>';
@@ -101,7 +101,7 @@ let W, CUES = [], SBSEG = [], CM = { count: '', list: [] }, NX: any = {}, VD: an
       // back) and Open in YouTube; signed in and still refused, Open in YouTube
       if (window.GTNative && /confirm your age|age[- ]restricted|inappropriate for some users/i.test(e.message || '')) {
         const N = window.GTNative, inn = !!(N.signedIn && N.signedIn()), canIn = !inn && !!N.signIn;
-        box.innerHTML = `<div class="wfail"><h1>This video is for adults only</h1><p>${inn ? 'You’re signed in, but YouTube still won’t send this video to genretube.' : 'YouTube shows it only to a signed-in account that’s 18 or over.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px">${canIn ? '<button class="btn sm w" data-agein>Sign in</button>' : ''}${N.openExternal ? `<button class="btn sm${canIn ? '' : ' w'}" data-ageyt>Open in YouTube</button>` : ''}</div><p><a href="home.html">Back to genretube</a></p></div>`;
+        box.innerHTML = `<div class="wfail"><h1>This video is for adults only</h1><p>${inn ? 'You’re signed in, but YouTube still won’t send this video to Eligo.' : 'YouTube shows it only to a signed-in account that’s 18 or over.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px">${canIn ? '<button class="btn sm w" data-agein>Sign in</button>' : ''}${N.openExternal ? `<button class="btn sm${canIn ? '' : ' w'}" data-ageyt>Open in YouTube</button>` : ''}</div><p><a href="home.html">Back to Eligo</a></p></div>`;
         box.addEventListener('click', ev => {
           const a = ev.target.closest('[data-agein],[data-ageyt]'); if (!a) return; ev.preventDefault();
           if (a.hasAttribute('data-agein')) N.signIn(); else N.openExternal('https://www.youtube.com/watch?v=' + VID0);
@@ -322,7 +322,7 @@ let W, CUES = [], SBSEG = [], CM = { count: '', list: [] }, NX: any = {}, VD: an
 
   // remember an outside video so You and History can show it
   if (!cat) SH.vx[W.id] = { id: W.id, t: W.t, cid: W.cid, ch: W.ch, av: W.av, dur: W.dur, views: W.views, pub: W.pub, g: W.g, s: W.s };
-  document.title = W.t + ' · genretube';
+  document.title = W.t + ' · Eligo';
   const sc: any = document.createElement('script'); sc.src = 'watch-app.js'; sc.onload = () => { const gs: any = document.createElement('script'); gs.src = 'watch-gestures.js'; document.body.appendChild(gs); const gx: any = document.createElement('script'); gx.src = 'watch-extras.js'; gx.onload = () => { const px: any = document.createElement('script'); px.src = 'paths-watch.js'; px.onload = px.onerror = () => { const sx: any = document.createElement('script'); sx.src = 'series-watch.js'; document.body.appendChild(sx); }; document.body.appendChild(px); }; document.body.appendChild(gx); }; document.body.appendChild(sc);
 
   // answers that missed the short wait: put them where they show
@@ -332,7 +332,7 @@ let W, CUES = [], SBSEG = [], CM = { count: '', list: [] }, NX: any = {}, VD: an
   if (late.tr) trP.then(t => { CUES = (t && t.cues || []).map(c => [+c[0], +c[1], String(c[2])]); W.trKey = t && t.key; window.gtTrErr = !!(t && t.error && !CUES.length); })
     .finally(() => whenUp(() => { window.gtTrWait = false; if (typeof tgBuild === 'function') { tgBuild(); LM = null; } if (ST.panel === 'transcript') mountPanel('transcript'); }));
   if (late.sb) sbP.then(x => { SBSEG = (Array.isArray(x) ? x : []).map(y => ({ c: y.category, a: y.segment[0], b: y.segment[1] })).filter(y => y.b > y.a); whenUp(() => { if (typeof sbMarks === 'function') sbMarks(); }); });
-  daP.then(t => { if (t && t !== W.t) whenUp(() => { W.t0 = W.t; W.t = t; document.title = t + ' · genretube'; document.querySelectorAll('.wt,.ptt,.dtt').forEach(e => { e.textContent = t; }); }); });
+  daP.then(t => { if (t && t !== W.t) whenUp(() => { W.t0 = W.t; W.t = t; document.title = t + ' · Eligo'; document.querySelectorAll('.wt,.ptt,.dtt').forEach(e => { e.textContent = t; }); }); });
   if (late.rd) ryd.then(x => whenUp(() => { if (x && ((x as any).likes || (x as any).dislikes)) { if (!W.likes) W.likes = +(x as any).likes || 0; W.dislikes = +(x as any).dislikes || 0; const l: any = document.querySelector('.lk'); if (l) l.outerHTML = lkHTML(); } }));
   window.gtCmWait = late.cm;
   if (late.cm) cmP.then(x => whenUp(() => {

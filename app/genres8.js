@@ -1,4 +1,4 @@
-/* genretube genre page, phone: looks only. The top bar is see-through while a genre's picture is under it
+/* Eligo genre page, phone: looks only. The top bar is see-through while a genre's picture is under it
    (html.g8-top), and the picture starts under the bar (--g8bar = the bar's height). No behaviour changes. */
 (function () {
     const H = document.documentElement;

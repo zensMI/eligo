@@ -1,4 +1,4 @@
-/* genretube Video, motion (vui.css has the look). From the approved Music board:
+/* Eligo Video, motion (vui.css has the look). From the approved Music board:
    - rows rise into place the first time they scroll in (whatever is on screen at load just shows);
    - Watch settles in when a video opens, and the video's picture glows behind it;
    - Home's hero glows with the colours of the pick on screen.

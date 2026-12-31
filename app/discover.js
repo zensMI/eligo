@@ -142,7 +142,7 @@ watchData = function (id) {
                 const h = document.querySelector('.wmain h1');
                 if (h)
                     h.textContent = p.title;
-                document.title = p.title + ' · genretube';
+                document.title = p.title + ' · Eligo';
             }
             keepExt(v);
         }).catch(() => { });
@@ -196,7 +196,7 @@ function ytCard(r) {
 function chRow(c) {
     const known = CREATORS.find(x => x.id === c.id) || (c.check && c.check.verdict === 'passed');
     const mine = Object.values(S.p.myCreators).some(m => m.id === c.id);
-    const st = c.check ? (c.check.verdict === 'passed' ? `<span class="sb ok">${I('check')}In genretube · ${genre(c.check.g).name}</span>` : `<span class="sb bad">Likely slop · ${esc(c.check.why)}</span>`) : mine ? '<span class="sb ok">Added by you</span>' : c.flag ? `<span class="sb bad">Likely slop · ${esc(c.flag)}</span>` : '<span class="sb">Not checked yet</span>';
+    const st = c.check ? (c.check.verdict === 'passed' ? `<span class="sb ok">${I('check')}In Eligo · ${genre(c.check.g).name}</span>` : `<span class="sb bad">Likely slop · ${esc(c.check.why)}</span>`) : mine ? '<span class="sb ok">Added by you</span>' : c.flag ? `<span class="sb bad">Likely slop · ${esc(c.flag)}</span>` : '<span class="sb">Not checked yet</span>';
     const btn = known && c.check && c.check.verdict === 'passed' ? `<a class="btn g sm" href="#creator/${slug(c.name)}">Open</a>` : `<a class="btn ${c.check ? 'g' : 'w'} sm" href="#check/${c.id}">${c.check ? 'See why' : 'Check'}</a>`;
     if (c.thumb && !AVATAR.has(c.name))
         AVATAR.set(c.name, c.thumb);
@@ -206,9 +206,9 @@ function looksLikeChannel(q) { return /youtube\.com\/|youtu\.be\/|^@[\w.-]+$|^UC
 searchPage = function (q) {
     const box = `<form class="psearch col" role="search" data-search><label>${I('search')}<span class="sr">Search</span><input type="search" name="q" value="${esc(q)}" placeholder="Search videos, creators, or paste a channel link" autocomplete="off"></label></form>`;
     if (!q) {
-        return box + ptitle('Search', 'Searches genretube’s catalog and all of YouTube. Anything from YouTube shows whether its channel passed the slop check.')
+        return box + ptitle('Search', 'Searches Eligo’s catalog and all of YouTube. Anything from YouTube shows whether its channel passed the slop check.')
             + (S.p.recent.length ? `<section class="sec col">${sh('Recent')}<div class="chips">${S.p.recent.map(r => `<a class="chip" href="#search/${encodeURIComponent(r)}">${I('hist')}${esc(r)}</a>`).join('')}</div></section>` : '')
-            + `<section class="sec col">${sh('Add a channel yourself')}<form class="chkf" data-checkf><input type="text" placeholder="Paste a channel link, @handle or a video link" aria-label="Channel to check" required><button class="btn w" type="submit">Check it</button></form><p class="cnt">genretube reads its last 30 uploads, likes, dislikes, top comments and titles, and tells you if it's slop.</p></section>`
+            + `<section class="sec col">${sh('Add a channel yourself')}<form class="chkf" data-checkf><input type="text" placeholder="Paste a channel link, @handle or a video link" aria-label="Channel to check" required><button class="btn w" type="submit">Check it</button></form><p class="cnt">Eligo reads its last 30 uploads, likes, dislikes, top comments and titles, and tells you if it's slop.</p></section>`
             + `<section class="sec col">${sh('Browse genres', { href: '#genres' })}<div class="gts">${GENRES.map(g => tile(g, { home: true })).join('')}</div></section>` + foot();
     }
     if (looksLikeChannel(q)) {
@@ -244,7 +244,7 @@ searchPage = function (q) {
     const showV = sq.type !== 'creators', showC = sq.type !== 'videos';
     const loading = r.state === 'loading' ? `<div class="sload"><span class="spin2"></span>Searching YouTube…</div>` : r.state === 'error' ? `<div class="empty">YouTube search failed: ${esc(r.error)}</div>` : '';
     const cpart = showC && (chans.length || r.state === 'loading') ? `<section class="sec">${sh('Channels', { sub: 'Check any channel before you add it' })}${chans.length ? `<ul class="crl">${chans.map(chRow).join('')}</ul>` : ''}</section>` : '';
-    const lpart = showV && local.length ? `<section class="sec">${sh('In genretube', { sub: `${local.length} video${local.length === 1 ? '' : 's'} from channels that passed` })}<div class="list sres">${local.slice(0, sq.type === 'videos' ? 60 : 12).map(v => card(v, { full: true, why: true, pre: v.pub ? ago(v.pub) : '' })).join('')}</div></section>` : '';
+    const lpart = showV && local.length ? `<section class="sec">${sh('In Eligo', { sub: `${local.length} video${local.length === 1 ? '' : 's'} from channels that passed` })}<div class="list sres">${local.slice(0, sq.type === 'videos' ? 60 : 12).map(v => card(v, { full: true, why: true, pre: v.pub ? ago(v.pub) : '' })).join('')}</div></section>` : '';
     const ypart = showV ? `<section class="sec">${sh('From YouTube', { sub: r.state === 'done' ? `${ytShown.length} long videos${slop.length && sq.slop === 'hide' ? ` · ${slop.length} slop hidden` : ''} · Shorts are never shown` : '' })}${loading}${ytShown.length ? `<div class="list sres">${ytShown.map(ytCard).join('')}</div>` : r.state === 'done' ? '<div class="empty">Nothing long-form on YouTube for this.</div>' : ''}</section>` : '';
     return box + `<div class="col ptitle"><div class="pt"><h1>Results for “${esc(q)}”</h1></div></div><div class="col">${filters}${cpart}${lpart}${ypart}</div>` + foot();
 };
@@ -254,7 +254,7 @@ function checkPage(raw) {
     const q = decodeURIComponent(raw || '').trim();
     const form = `<form class="chkf" data-checkf><input type="text" value="${esc(q)}" placeholder="Paste a channel link, @handle or a video link" aria-label="Channel to check" required><button class="btn w" type="submit">Check</button></form>`;
     if (!q)
-        return ptitle('Check a channel', 'Paste any YouTube channel. genretube reads its recent uploads and tells you whether it’s likely slop.') + `<div class="col sec">${form}</div>` + foot();
+        return ptitle('Check a channel', 'Paste any YouTube channel. Eligo reads its recent uploads and tells you whether it’s likely slop.') + `<div class="col sec">${form}</div>` + foot();
     const c = CK[q] || (CK[q] = { state: 'loading' });
     if (c.state === 'loading' && !c.started) {
         c.started = true;
@@ -277,10 +277,10 @@ function checkPage(raw) {
     const ssel = gid => `<select id="cks" aria-label="Sub-genre">${genre(gid).subs.map(([sid, n]) => `<option value="${sid}"${sid === r.s ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
     const vids = r.videos.slice(0, 12).map(x => extVideo({ ...x, ch: r.name, cid: r.id, g: r.g, s: x.s || r.s }));
     const fails = Object.values(r.rules).filter(x => x.status === 'fail').length, warns = Object.values(r.rules).filter(x => x.status === 'warn').length;
-    return `<div class="col ckhead"><div class="ckid">${avatar(r.name, r.g, 'lg')}<div><h1>${esc(r.name)}</h1><p>${esc(r.handle || '')}${r.in_catalog ? ' · already in genretube' : ''}</p></div></div>
+    return `<div class="col ckhead"><div class="ckid">${avatar(r.name, r.g, 'lg')}<div><h1>${esc(r.name)}</h1><p>${esc(r.handle || '')}${r.in_catalog ? ' · already in Eligo' : ''}</p></div></div>
       <div class="ckv ${pass ? 'ok' : 'bad'}"><b>${pass ? 'Not slop' : 'Slop'}</b><span>${pass ? `Passed every rule${warns ? ` (${warns} warning${warns > 1 ? 's' : ''})` : ''} · score ${r.score}` : `${fails ? `${fails} rule${fails > 1 ? 's' : ''} failed` : `${warns} warnings`} · score ${r.score}`}</span></div></div>
     <div class="col cklay"><section class="sec"><h2 class="ckh">Why</h2><ul class="ckr">${rules}</ul><p class="cnt">A channel counts as likely slop if one rule fails, three warn, or two content-farm rules warn. Long-form means 8+ minutes.</p></section>
-      <section class="sec ckadd"><h2 class="ckh">${mine ? 'In your genretube' : 'Add to genretube'}</h2>
+      <section class="sec ckadd"><h2 class="ckh">${mine ? 'In your Eligo' : 'Add to Eligo'}</h2>
         <div class="ckpl"><label>Genre ${gsel}</label><label>Sub-genre <span id="cksw">${ssel(r.g)}</span></label></div>
         <p class="cnt">Suggested because it was ${esc(r.placed_by.replace(/^placed /, ''))}.</p>
         <div class="ckb">${mine ? `<button class="btn g" data-ckrm="${esc(r.name)}">Remove</button><a class="btn w" href="#creator/${slug(r.name)}">Open channel</a>` : `<button class="btn ${pass ? 'w' : 'g'}" data-ckadd="${esc(q)}">${I('plus')}${pass ? 'Add channel' : 'Add anyway'}</button>`}</div></section></div>
@@ -367,7 +367,7 @@ document.addEventListener('click', e => {
         fetch(`${API}/api/download/${dl.dataset.dl}?h=${h}`).then(r => r.json()).then(st => {
             if (st.error)
                 throw new Error(st.error);
-            snack(`Downloading in ${st.h}p to Downloads/genretube…`);
+            snack(`Downloading in ${st.h}p to Downloads/Eligo…`);
             const poll = setInterval(() => fetch(`${API}/api/downloads`).then(r => r.json()).then(list => {
                 const x = list.find(d => d.id === dl.dataset.dl);
                 if (!x)

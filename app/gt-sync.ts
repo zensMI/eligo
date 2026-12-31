@@ -1,4 +1,4 @@
-/* genretube: phone and laptop as one app (NEXT-FEATURES.md #1).
+/* Eligo: phone and laptop as one app (NEXT-FEATURES.md #1).
    Pair once with a code: no account, no server. Library, playlists, follows, history and your choices (Not for me,
    Never play, Not AI, mutes, likes) stay the same on both devices; what's playing moves from one to the other at the
    same second; and either device works the other as a remote (play, pause, skip, queue).
@@ -423,7 +423,7 @@
   const idbClear = store => tx(store, 'readwrite', s => s.clear());
 
   /* ================= the copy kept before the first merge ================= */
-  const BKRE = /^(gt\.app\.v1|gt\.music\.v1|gt\.music\.set|genretube\.v1|gt\.d\.[\w.]+)$/;
+  const BKRE = /^(gt\.app\.v1|gt\.music\.v1|gt\.music\.set|Eligo\.v1|gt\.d\.[\w.]+)$/;
   async function backup() {
     const keys: any = {};
     for (let i = 0; i < LS.length; i++) { const k = LS.key(i); if (k && BKRE.test(k)) keys[k] = lsGet(k); }
@@ -432,7 +432,7 @@
     // keep the three newest copies
     const ks = (await idbKeys('backup')).filter(k => /^before-/.test(k)).sort(); if (ks.length > 3) await idbDelMany('backup', ks.slice(0, ks.length - 3));
     let file = '';
-    try { if (window.GTNative && GTNative.saveText) { const d = new Date(at); file = GTNative.saveText(`genretube-before-pairing-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`, JSON.stringify(b)) || ''; } } catch (e) { file = ''; }
+    try { if (window.GTNative && GTNative.saveText) { const d = new Date(at); file = GTNative.saveText(`eligo-before-pairing-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`, JSON.stringify(b)) || ''; } } catch (e) { file = ''; }
     return { at, key: 'before-' + at, file };
   }
   async function restoreBackup(key) {
@@ -840,7 +840,7 @@
     if (!cfg()) return;
     let n = null;
     if (window.GTMusic) { const c = GTMusic.cur(); const m = GTMusic.media(); if (c) n = { kind: 'song', tr: slimTr(c), t: m && m.src ? m.currentTime : 0, playing: !!GTMusic.playing(), at: now() }; }
-    else { const id = vidHere(), v = vEl(); if (id && /^[\w-]{11}$/.test(id) && v) n = { kind: 'video', id, title: (document.title || '').replace(/\s*[-·|]\s*genretube.*$/i, '').slice(0, 140), t: v.currentTime || 0, playing: !v.paused, dur: v.duration || 0, at: now() }; }
+    else { const id = vidHere(), v = vEl(); if (id && /^[\w-]{11}$/.test(id) && v) n = { kind: 'video', id, title: (document.title || '').replace(/\s*[-·|]\s*Eligo.*$/i, '').slice(0, 140), t: v.currentTime || 0, playing: !v.paused, dur: v.duration || 0, at: now() }; }
     if (n && (!onlyPlaying || n.playing)) lsSet(NOW_K, JSON.stringify(n));
   }
   let nowT = 0;
@@ -1134,7 +1134,7 @@
     const inp = el.querySelector('#gts-code'); if (inp && !inp.disabled && document.activeElement !== inp) setTimeout(() => inp.focus(), 50);
   }
   function nowCard(pn, fresh, oth) {
-    if (!pn || !fresh) return `<div class="gts-np e"><div class="tx"><small>On your ${esc(oth)}</small><b>Nothing playing</b><span>Open genretube there to see it here.</span></div></div>`;
+    if (!pn || !fresh) return `<div class="gts-np e"><div class="tx"><small>On your ${esc(oth)}</small><b>Nothing playing</b><span>Open Eligo there to see it here.</span></div></div>`;
     const t = pn.playing ? (pn.t || 0) + (now() - pn.rx) / 1000 : pn.t || 0;
     const img = pn.kind === 'song' ? (pn.tr && (pn.tr.th || `https://i.ytimg.com/vi/${pn.tr.id}/hqdefault.jpg`)) : `https://i.ytimg.com/vi/${pn.id}/mqdefault.jpg`;
     const ti = pn.kind === 'song' ? (pn.tr && pn.tr.t) : pn.title, sub = pn.kind === 'song' ? ((pn.tr && pn.tr.a) || []).map(a => a.n).filter(Boolean).join(', ') : 'Video';
@@ -1144,7 +1144,7 @@
   function remoteHTML(c, s) {
     const pn = s.peerNow, oth = other(c), fresh = pn && now() - (pn.rx || 0) < 15 * 60e3;
     const back = `<button class="gts-link" data-gts="home">${I('chevL')}Phone and laptop</button>`;
-    if (!fresh) return `${back}<div class="gts-hero"><h1>Your ${esc(oth)}</h1><p>${now() - s.seen < 10 * 60e3 ? 'Nothing is playing there.' : `Open genretube on your ${esc(oth)} to control it from here.`}</p></div><div class="gts-acts"><button class="gts-btn g" data-gts="ask">Look again</button></div>${addHTML(oth)}`;
+    if (!fresh) return `${back}<div class="gts-hero"><h1>Your ${esc(oth)}</h1><p>${now() - s.seen < 10 * 60e3 ? 'Nothing is playing there.' : `Open Eligo on your ${esc(oth)} to control it from here.`}</p></div><div class="gts-acts"><button class="gts-btn g" data-gts="ask">Look again</button></div>${addHTML(oth)}`;
     const t = pn.playing ? (pn.t || 0) + (now() - pn.rx) / 1000 : pn.t || 0, d = pn.kind === 'song' ? (pn.tr && pn.tr.d) || 0 : pn.dur || 0;
     const img = pn.kind === 'song' ? (pn.tr && (pn.tr.th || `https://i.ytimg.com/vi/${pn.tr.id}/hqdefault.jpg`)) : `https://i.ytimg.com/vi/${pn.id}/hqdefault.jpg`;
     const ti = pn.kind === 'song' ? (pn.tr && pn.tr.t) : pn.title, sub = pn.kind === 'song' ? ((pn.tr && pn.tr.a) || []).map(a => a.n).filter(Boolean).join(', ') : 'Video';
@@ -1185,7 +1185,7 @@
     const c = cfg(); if (!c) return;
     let pn = state().peerNow;
     if (!pn || now() - (pn.rx || 0) > 30e3) pn = await ask();
-    if (!pn) { toast(`Your ${other(c)} didn’t answer. Open genretube there.`); return; }
+    if (!pn) { toast(`Your ${other(c)} didn’t answer. Open Eligo there.`); return; }
     const t = pn.playing ? (pn.t || 0) + (now() - pn.rx) / 1000 : pn.t || 0;
     const b: any = document.querySelector('.gts-ban'); if (b) b.remove();
     if (UI) close();

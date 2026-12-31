@@ -1,5 +1,5 @@
 'use strict';
-/* genretube app mock: every page beyond Home, Genre and Watch, plus the ⋮ menu, the snackbar and the
+/* Eligo app mock: every page beyond Home, Genre and Watch, plus the ⋮ menu, the snackbar and the
    settings controls. Loaded after app.js; it boots the app at the bottom. Counts and dates marked mock
    are invented for the design; video titles, channels, lengths and upload dates are real. */
 
@@ -147,15 +147,15 @@ function creatorPage(s, tab = 'home') {
   const base = `#creator/${s}`;
   let body = '';
   if (muted) body = `<div class="sec">${emptyBox(`You muted ${n}, so their videos are hidden everywhere.`, `<button class="btn g" data-unmute="mutedCh" data-val="${esc(n)}">Unmute</button>`)}</div>`;
-  else if (!all.length && tab !== 'about') body = `<div class="sec">${emptyBox(S.p.myCreators[n] ? `You added ${n} ${agoN(daysAgo(S.p.myCreators[n].added))}. genretube is fetching their uploads; they show up after the next refresh, usually within the hour.` : `No sample videos from ${n} in this mock. The real app lists all ${info.n || 'of them'}.`, `<button class="btn g" data-dlg="place" data-ch="${esc(n)}">${I('genres')}Genres and sub-genres</button>`)}</div>`;
+  else if (!all.length && tab !== 'about') body = `<div class="sec">${emptyBox(S.p.myCreators[n] ? `You added ${n} ${agoN(daysAgo(S.p.myCreators[n].added))}. Eligo is fetching their uploads; they show up after the next refresh, usually within the hour.` : `No sample videos from ${n} in this mock. The real app lists all ${info.n || 'of them'}.`, `<button class="btn g" data-dlg="place" data-ch="${esc(n)}">${I('genres')}Genres and sub-genres</button>`)}</div>`;
   else if (tab === 'videos') {
     const sort = S.csort || 'latest';
     const list = sort === 'best' ? best : sort === 'long' ? vs.slice().sort((a, b) => secs(b.dur) - secs(a.dur)) : (latest.length ? latest.concat(vs.filter(v => !v.pub)) : best);
     body = `<div class="sec"><div class="chips" role="group" aria-label="Sort videos">${[['latest', 'Latest'], ['best', 'Most recommended'], ['long', 'Longest']].map(([k, l]) => `<button class="chip" data-csort="${k}" aria-pressed="${sort === k}">${l}</button>`).join('')}</div></div><section class="sec" style="margin-top:20px">${grid(list, { noGenre: true, extra: '' })}</section>`;
   } else if (tab === 'about') {
-    body = `<div class="about2"><section class="sec"><h2 class="h2">About</h2><p class="lead">${info.about || `${n} makes ${g.name.toLowerCase()} videos. Added to genretube after people recommended them in several separate months.`}</p>
-      <h2 class="h2">Why they're on genretube</h2><p class="lead">${info.why || 'Recommended by people in several separate months, with no slop reports.'}</p></section>
-      ${panel('', srow('On genretube in', plText || 'Nowhere yet', `<button class="btn g sm" data-dlg="place" data-ch="${esc(n)}">${I('edit')}Edit</button>`) + srow('Videos', null, `<span class="tv num">${info.n || all.length}</span>`) + srow('On YouTube since', null, `<span class="tv num">${info.since || '2016'}</span>`) + `<a class="lrow" href="https://www.youtube.com/${info.handle ? '@' + info.handle : 'results?search_query=' + encodeURIComponent(n)}" target="_blank" rel="noopener"><span class="lt"><b>Their YouTube channel</b><span>Opens youtube.com</span></span>${I('ext')}</a>`)}</div>`;
+    body = `<div class="about2"><section class="sec"><h2 class="h2">About</h2><p class="lead">${info.about || `${n} makes ${g.name.toLowerCase()} videos. Added to Eligo after people recommended them in several separate months.`}</p>
+      <h2 class="h2">Why they're on Eligo</h2><p class="lead">${info.why || 'Recommended by people in several separate months, with no slop reports.'}</p></section>
+      ${panel('', srow('On Eligo in', plText || 'Nowhere yet', `<button class="btn g sm" data-dlg="place" data-ch="${esc(n)}">${I('edit')}Edit</button>`) + srow('Videos', null, `<span class="tv num">${info.n || all.length}</span>`) + srow('On YouTube since', null, `<span class="tv num">${info.since || '2016'}</span>`) + `<a class="lrow" href="https://www.youtube.com/${info.handle ? '@' + info.handle : 'results?search_query=' + encodeURIComponent(n)}" target="_blank" rel="noopener"><span class="lt"><b>Their YouTube channel</b><span>Opens youtube.com</span></span>${I('ext')}</a>`)}</div>`;
   } else {
     body = (best.length ? `<section class="sec">${sh('Most recommended', { sub: 'What people point to first' })}${grid(best.slice(0, 4), { noGenre: true, why: true })}</section>` : '')
       + (latest.length > 1 ? `<section class="sec">${sh('Latest', { href: base + '/videos', sub: `Newest first`, end: arrows })}<div class="row">${latest.slice(0, 10).map(v => card(v, { noGenre: true, extra: ` · ${ago(v.pub)}` })).join('')}</div></section>` : '')
@@ -298,7 +298,7 @@ function youPage() {
       ${panel('Your library', linkRow('#history', 'hist', 'History', 'Pick up where you left off') + linkRow('#list/later', 'saved', 'Watch later', `${S.saved.size} videos`) + linkRow('#library', 'lib', 'Playlists', `${nl} playlists`) + linkRow('#list/liked', 'like', 'Liked videos', `${S.liked.size} videos`) + linkRow('#library', 'dl', 'Downloads', '3 videos · 1.2 GB'))}
       ${panel('Make it yours', linkRow('#taste', 'taste', 'Your taste', `Genre mix, ${mutes} mutes, filters`) + linkRow('#edit-home', 'homeEd', 'Edit home', 'Reorder or hide shelves') + linkRow('#following/manage', 'feed', 'Following', `${S.follow.size} genres · ${S.subs.size} sub-genres · ${S.creators.size} creators`) + linkRow('#settings/appearance', 'eyeoff', 'Thumbnails and theme', S.p.thumbs === 'orig' ? 'Original thumbnails · true black' : S.p.thumbs === 'still' ? 'Still frames' : 'Thumbnails off'))}
       ${panel('App', linkRow('#settings', 'set', 'Settings', 'Playback, sponsor skip, servers') + linkRow('#settings/app', 'phone', 'Install on your phone', 'Works offline, no app store') + linkRow('#welcome', 'genres', 'Run setup again', 'Pick genres from scratch'))}
-      ${panel('Community', linkRow('#community', 'users', 'Vote on new videos', '3 waiting for your vote') + linkRow('#community/suggest', 'plus', 'Suggest a video or creator', 'Long-form, made by people') + linkRow('#about', 'info', 'About genretube', 'How it works, data and credits'))}
+      ${panel('Community', linkRow('#community', 'users', 'Vote on new videos', '3 waiting for your vote') + linkRow('#community/suggest', 'plus', 'Suggest a video or creator', 'Long-form, made by people') + linkRow('#about', 'info', 'About Eligo', 'How it works, data and credits'))}
     </div></div>` + foot();
 }
 
@@ -317,7 +317,7 @@ function tastePage(sec) {
   const crRows = added.concat(out).map(([n, k, kind]) => `<div class="srow"><span class="av sm" style="--g:${genre(k.split('/')[0]).hue}" aria-hidden="true">${esc(n[0])}</span><div class="sl"><b><a href="#creator/${slug(n)}">${esc(n)}</a></b><span>${kind === 'add' ? 'Added to' : 'Taken out of'} ${placeLabel(k)}</span></div><div class="sc"><button class="btn g sm" data-replace="${esc(n)}" data-k="${k}" data-kind="${kind}">Undo</button></div></div>`).join('')
     + mySubs.map(([g, x]) => `<div class="srow"><span class="gsq sm" style="--g:${g.hue}"></span><div class="sl"><b><a href="#sub/${g.id}/${x[0]}">${esc(x[1])}</a></b><span>Your sub-genre in ${g.name} · ${creatorsOf(g.id, x[0]).length} creators · ${subN(g, x)} videos</span></div><div class="sc"><button class="btn g sm" data-dlg="editsub" data-g="${g.id}" data-s="${x[0]}">Edit</button></div></div>`).join('');
   const nav = [['mix', 'Genre mix'], ['balance', 'Balance'], ['muted', 'Muted'], ['filters', 'Filters'], ['creators', 'Creators and sub-genres'], ['hidden', 'Not interested'], ['rank', 'How Home is ranked']];
-  return ptitle('Your taste', 'What genretube shows you and how much of it. Changes apply to Home straight away.', { end: `<a class="btn g" href="#home">${I('home')}See Home</a>` })
+  return ptitle('Your taste', 'What Eligo shows you and how much of it. Changes apply to Home straight away.', { end: `<a class="btn g" href="#home">${I('home')}See Home</a>` })
     + `<div class="col setwrap"><nav class="snav" aria-label="Taste sections">${nav.map(([k, n]) => `<a href="#taste/${k}"${(sec || 'mix') === k ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</nav><div class="sbody">`
     + panel('Genre mix', mixRows, { id: 'tst-mix', sub: 'More means a genre takes two turns in your rows; less means every other turn.' })
     + panel('Balance', srow('Something different', 'How many videos from outside your genres appear on Home', seg('balance', [[1, 'Rarely'], [2, 'Sometimes'], [3, 'Often']], 'Something different')) + srow('Classics or new', 'Old favourites people keep recommending, or this week’s uploads', seg('classics', [[1, 'Classics'], [2, 'Mixed'], [3, 'New']], 'Classics or new')) + srow('Time you usually have', 'The length Home opens on', `<div class="chips">${LENS.map(([k, l]) => `<button class="chip" data-pref="defLen" data-val="${k}" aria-pressed="${S.p.defLen === k}">${l}</button>`).join('')}</div>`, { cls: 'wrap' }), { id: 'tst-balance' })
@@ -360,18 +360,18 @@ function settingsPage(sec) {
     + `<div class="col setwrap"><nav class="snav" aria-label="Settings sections">${nav.map(([k, n]) => `<a href="#settings/${k}"${(sec || 'playback') === k ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</nav><div class="sbody">`
     + panel('Playback', srow('Quality', 'Auto picks the best your connection can hold', seg('quality', [['auto', 'Auto'], ['1080p', '1080p'], ['720p', '720p'], ['480p', '480p']], 'Quality')) + srow('Speed', null, seg('speed', [['1', '1×'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']], 'Speed')) + srow('Captions', null, seg('captions', [['off', 'Off'], ['en', 'English'], ['auto', 'Auto-translate']], 'Captions')) + srow('Autoplay next video', 'Plays your queue first, then the playlist you are in, then Up next', sw('autoplay', 'Autoplay')) + srow('Up next opens on', 'You can switch it on the watch page too', seg('unDef', [['all', 'For you'], ['creator', 'Same creator'], ['sub', 'Same sub-genre']], 'Up next opens on')) + srow('Resume where you left off', null, sw('resume', 'Resume')) + srow('Keep playing with the screen off', 'Audio continues when you lock your phone', sw('bgplay', 'Background play')), { id: 'set-playback' })
     + panel('Sponsor skip', sbRows, { id: 'set-skip', sub: 'Skip jumps past it, Ask shows a button, Show plays it.', note: 'Segments are marked by the SponsorBlock community (CC BY-NC-SA 4.0).' })
-    + panel('Servers', srow('Pick the fastest server', 'If one stops working, genretube switches to the next', sw('autoServer', 'Pick the fastest server')) + srv + `<form class="srow addsrv" data-addsrv><label class="sr" for="srvu">Server address</label><input id="srvu" type="url" placeholder="Add a server: https://…"><button class="btn g sm" type="submit">${I('plus')}Add</button></form>`, { id: 'set-servers', sub: 'Videos come straight from YouTube’s own files, fetched by yt-dlp on your computer. No ads, no YouTube player, no middleman. The Android app will do the same on the phone itself.' })
+    + panel('Servers', srow('Pick the fastest server', 'If one stops working, Eligo switches to the next', sw('autoServer', 'Pick the fastest server')) + srv + `<form class="srow addsrv" data-addsrv><label class="sr" for="srvu">Server address</label><input id="srvu" type="url" placeholder="Add a server: https://…"><button class="btn g sm" type="submit">${I('plus')}Add</button></form>`, { id: 'set-servers', sub: 'Videos come straight from YouTube’s own files, fetched by yt-dlp on your computer. No ads, no YouTube player, no middleman. The Android app will do the same on the phone itself.' })
     + panel('Appearance', srow('Theme', 'Dim is easier on the eyes in a lit room', seg('theme', [['black', 'True black'], ['dim', 'Dim']], 'Theme')) + srow('Thumbnails', 'Still frame and Off take the clickbait out of browsing', seg('thumbs', [['orig', 'Original'], ['still', 'Still frame'], ['off', 'Off']], 'Thumbnails')) + srow('Motion', 'Reduce stops the pick of the day moving by itself', seg('motion', [['system', 'Follow system'], ['reduce', 'Reduce']], 'Motion'))
       + srow('Comments', 'Hidden: nothing loads until you ask. Collapsed shows one line under the video.', seg('comments', [['hidden', 'Hidden'], ['collapsed', 'Collapsed'], ['show', 'Show'], ['off', 'Off']], 'Comments'))
       + srow('Like and dislike counts', 'Off hides the numbers; the buttons still work', sw('counts', 'Like and dislike counts')), { id: 'set-appearance' })
-    + panel('App and downloads', srow('Install on this phone', 'Adds genretube to your home screen. Opens full screen, works offline.', `<button class="btn w sm" data-install>${I('phone')}Install</button>`) + srow('Download quality', null, seg('dlQuality', [['480p', '480p'], ['720p', '720p'], ['1080p', '1080p']], 'Download quality')) + `<div class="srow"><div class="sl"><b>Storage</b><span class="num">1.2 GB of 4 GB used · 3 videos</span><span class="meter"><i style="width:30%"></i></span></div></div>`, { id: 'set-app' })
-    + panel('Data and privacy', srow('Keep watch history', null, sw('history', 'Keep watch history')) + `<button class="lrow" data-fake="Exported genretube-backup.json"><span class="lt"><b>Export everything</b><span>Follows, playlists, history and settings as one file</span></span>${I('dl')}</button><button class="lrow" data-fake="Choose a genretube backup file"><span class="lt"><b>Import a backup</b><span>From another phone or browser</span></span>${I('up')}</button><button class="lrow" data-fake="Choose subscriptions.csv from Google Takeout"><span class="lt"><b>Import from YouTube</b><span>Your subscriptions from Google Takeout. Each channel is matched to its genres; nothing is uploaded.</span></span>${I('ext')}</button><button class="lrow" data-reset="all"><span class="lt"><b>Reset all settings</b><span>Follows and playlists stay</span></span>${I('trash')}</button>`, { id: 'set-data' })
-    + `<p class="cnt">genretube mock · 6 December 2026 · <a href="#about">About</a></p></div></div>` + foot();
+    + panel('App and downloads', srow('Install on this phone', 'Adds Eligo to your home screen. Opens full screen, works offline.', `<button class="btn w sm" data-install>${I('phone')}Install</button>`) + srow('Download quality', null, seg('dlQuality', [['480p', '480p'], ['720p', '720p'], ['1080p', '1080p']], 'Download quality')) + `<div class="srow"><div class="sl"><b>Storage</b><span class="num">1.2 GB of 4 GB used · 3 videos</span><span class="meter"><i style="width:30%"></i></span></div></div>`, { id: 'set-app' })
+    + panel('Data and privacy', srow('Keep watch history', null, sw('history', 'Keep watch history')) + `<button class="lrow" data-fake="Exported eligo-backup.json"><span class="lt"><b>Export everything</b><span>Follows, playlists, history and settings as one file</span></span>${I('dl')}</button><button class="lrow" data-fake="Choose an Eligo backup file"><span class="lt"><b>Import a backup</b><span>From another phone or browser</span></span>${I('up')}</button><button class="lrow" data-fake="Choose subscriptions.csv from Google Takeout"><span class="lt"><b>Import from YouTube</b><span>Your subscriptions from Google Takeout. Each channel is matched to its genres; nothing is uploaded.</span></span>${I('ext')}</button><button class="lrow" data-reset="all"><span class="lt"><b>Reset all settings</b><span>Follows and playlists stay</span></span>${I('trash')}</button>`, { id: 'set-data' })
+    + `<p class="cnt">Eligo mock · 6 December 2026 · <a href="#about">About</a></p></div></div>` + foot();
 }
 
 // ---------- community ----------
 const QUEUE = [
-  { id: 'Bks3gVLnlNw', t: 'quaternions with @3blue1brown', ch: 'Freya Holmér', dur: '2:07:29', g: 'science', ask: 'Add to Science › Maths?', note: 'Suggested by 3 people: “Two of the best maths explainers working it out live.”', votes: [7, 12], yes: 'Add it', no: 'Not for genretube' },
+  { id: 'Bks3gVLnlNw', t: 'quaternions with @3blue1brown', ch: 'Freya Holmér', dur: '2:07:29', g: 'science', ask: 'Add to Science › Maths?', note: 'Suggested by 3 people: “Two of the best maths explainers working it out live.”', votes: [7, 12], yes: 'Add it', no: 'Not for Eligo' },
   { id: 'hvk_XylEmLo', ask: 'Move from Ancient world to Ideas › Economics?', note: 'Two people say it’s about the history of work, not Rome.', votes: [4, 12], yes: 'Move it', no: 'Leave it' },
   { id: 'KtQ9nt2ZeGM', ask: 'Reported as clickbait title. Keep it?', note: 'One report: “Title is ragebait.” Its community title is “Why renewable tech gets compared unfairly”.', votes: [9, 12], yes: 'Keep', no: 'Remove' },
 ];
@@ -399,11 +399,11 @@ function communityPage(tab) {
 
 // ---------- about ----------
 function aboutPage() {
-  return `<article class="col prose about"><h1>About genretube</h1>
+  return `<article class="col prose about"><h1>About Eligo</h1>
     <p class="lead">A personal YouTube for long-form videos. You follow genres and sub-genres, not just channels, and nothing gets in unless people recommended it more than once.</p>
     <h2>How videos get in</h2><p>A video is added when different people recommend it in at least three separate months, or when the community votes it in. Reaction videos, reuploads and AI voiceovers are left out. Anyone can report a video as slop; twelve votes decide.</p>
     <h2>How Home is ranked</h2><p>By the number of separate months people recommended a video, then by your genre mix. There is no watch-time target, no autoplay into the night unless you turn it on, and no Shorts.</p>
-    <h2>Playback</h2><p>genretube fetches each video's own stream files from YouTube with yt-dlp, on your own computer, so there are no ads and no YouTube player. SponsorBlock segments are skipped as you set in <a href="#settings/skip">Settings</a>. If YouTube limits your computer for a while, the player says so and links to the video on YouTube.</p>
+    <h2>Playback</h2><p>Eligo fetches each video's own stream files from YouTube with yt-dlp, on your own computer, so there are no ads and no YouTube player. SponsorBlock segments are skipped as you set in <a href="#settings/skip">Settings</a>. If YouTube limits your computer for a while, the player says so and links to the video on YouTube.</p>
     <h2>Data and credits</h2><ul><li>HackerTube video list and summaries (ODC-By 1.0)</li><li>fmhy YouTube channel lists</li><li>Wikidata channel facts (CC0)</li><li>SponsorBlock segments and DeArrow titles (CC BY-NC-SA 4.0)</li><li>Thumbnails and videos belong to their creators and are shown from YouTube.</li></ul>
     <p class="cnt">This is a design mock. Videos, channels, lengths and upload dates are real; reasons, counts and votes are written for the design.</p></article>` + foot();
 }
@@ -430,7 +430,7 @@ function welcomePage(step) {
   const steps = ['Genres', 'Your YouTube', 'Sub-genres', 'How you watch'];
   let body = '';
   if (step === 1) body = `<h1>What do you like watching?</h1><p class="lead">Pick a few genres. You can change this any time.</p>
-      <button class="lrow imp" data-wrestore style="margin-bottom:14px"><span class="li">${I('ext')}</span><span class="lt"><b>Had genretube before?</b><span>Restore the library you exported (follows, history, playlists)</span></span>${I('chevR')}</button>
+      <button class="lrow imp" data-wrestore style="margin-bottom:14px"><span class="li">${I('ext')}</span><span class="lt"><b>Had Eligo before?</b><span>Restore the library you exported (follows, history, playlists)</span></span>${I('chevR')}</button>
       <div class="wgg">${GENRES.map(g => { const on = S.follow.has(g.id); return `<button class="wg" style="--g:${g.hue}" data-wpick="${g.id}" aria-pressed="${on}"><span class="gimg"><img src="${img(ART[g.id], true)}" alt="" loading="lazy"></span><span class="wn"><b>${g.name}</b><span class="num">${fmtN(g.count)} videos</span></span><span class="ck">${I(on ? 'check' : 'plus')}</span></button>`; }).join('')}</div>`;
   else if (step === 2) {
     // optional: sign in and bring the subscriptions here, so the Feed's sign-in card is only for people who skipped this
@@ -448,7 +448,7 @@ function welcomePage(step) {
       ${srow('Community titles', 'Replaces clickbait titles with plain ones', sw('dearrow', 'Community titles'))}
       ${srow('Hide videos under ten minutes', 'Keeps everything long-form', `<button class="sw" role="switch" aria-checked="${S.p.minLen >= 10}" aria-label="Hide videos under ten minutes" data-minlen></button>`)}</div>`;
   const can = step !== 1 || chosen.length > 0;
-  return `<div class="welcome col"><div class="wtop"><a class="wm" href="#home">${MARK}<span>genretube</span></a><ol class="steps">${steps.map((s, i) => `<li${i + 1 === step ? ' aria-current="step"' : ''}${i + 1 < step ? ' class="done"' : ''}><span class="num">${i + 1}</span>${s}</li>`).join('')}</ol><a class="skipw" href="#home" data-wdone>Skip</a></div>
+  return `<div class="welcome col"><div class="wtop"><a class="wm" href="#home">${MARK}<span>Eligo</span></a><ol class="steps">${steps.map((s, i) => `<li${i + 1 === step ? ' aria-current="step"' : ''}${i + 1 < step ? ' class="done"' : ''}><span class="num">${i + 1}</span>${s}</li>`).join('')}</ol><a class="skipw" href="#home" data-wdone>Skip</a></div>
     <div class="wbody">${body}</div>
     <div class="wfoot"><p class="num">${step === 1 ? `${chosen.length} picked` : `Step ${step} of ${steps.length}`}</p><div class="bt">${step > 1 ? `<a class="btn g" href="#welcome/${step - 1}">Back</a>` : ''}${step < steps.length ? `<a class="btn w${can ? '' : ' dis'}" href="#welcome/${step + 1}"${can ? '' : ' aria-disabled="true" tabindex="-1"'}>Next</a>` : `<a class="btn w" href="#home" data-wdone>Start watching</a>`}</div></div></div>`;
 }
@@ -542,7 +542,7 @@ function crCands(o) {
   const list = allChannels().filter(n => !(at === o.g ? inIt.has(n) : creatorsOf(o.g, at.split('/')[1]).some(c => c[0] === n)) && (!q || n.toLowerCase().includes(q)))
     .sort((a, b) => (CREATOR_INFO[b] || {}).n - (CREATOR_INFO[a] || {}).n || vidsOf(b).length - vidsOf(a).length).slice(0, 8);
   return list.map(n => `<li>${avatar(n, chGenre(n))}<span class="nm"><b>${esc(n)}</b><span>${genre(chGenre(n)).name} · ${(CREATOR_INFO[n] || {}).n || vidsOf(n).length} videos</span></span><button class="btn w sm" data-addcr="${esc(n)}">${I('plus')}Add</button></li>`).join('')
-    || `<li class="none">${q ? `No creator called “${esc(o.q)}” on genretube yet. Paste their channel below.` : 'Every creator on genretube is already here.'}</li>`;
+    || `<li class="none">${q ? `No creator called “${esc(o.q)}” on Eligo yet. Paste their channel below.` : 'Every creator on Eligo is already here.'}</li>`;
 }
 function vCands(o) {
   const L = S.p.lists[o.pl], q = (o.q || '').toLowerCase();
@@ -555,14 +555,14 @@ const DLG: any = {
     const g = genre(o.g), at = o.at || (o.s ? o.g + '/' + o.s : o.g);
     return dlgHead(`Add a creator to ${g.name}`) + `<div class="db">
       <p class="fl">Put them in</p><div class="chips">${[[o.g, `All of ${g.name}`], ...g.subs.map(x => [o.g + '/' + x[0], x[1]])].map(([k, l]) => `<button class="chip" data-at="${k}" aria-pressed="${at === k}">${esc(l)}</button>`).join('')}</div>
-      <label class="fl" for="dq">Creators on genretube</label><div class="psearch in"><label>${I('search')}<input id="dq" type="search" data-dlgq placeholder="Search by name" value="${esc(o.q || '')}" autocomplete="off"></label></div>
+      <label class="fl" for="dq">Creators on Eligo</label><div class="psearch in"><label>${I('search')}<input id="dq" type="search" data-dlgq placeholder="Search by name" value="${esc(o.q || '')}" autocomplete="off"></label></div>
       <ul class="crl dl" id="dlgl">${crCands(o)}</ul>
-      <form class="dlink" data-crlink><label class="fl" for="dlk">Not on genretube yet? Paste their channel</label><div class="kwf"><input id="dlk" type="text" placeholder="youtube.com/@handle" autocomplete="off" required><button class="btn g sm" type="submit">${I('plus')}Add</button></div>
-        <p class="hint">Only your genretube changes. To add them for everyone, <a href="#community/suggest">suggest them</a>.</p></form></div>`;
+      <form class="dlink" data-crlink><label class="fl" for="dlk">Not on Eligo yet? Paste their channel</label><div class="kwf"><input id="dlk" type="text" placeholder="youtube.com/@handle" autocomplete="off" required><button class="btn g sm" type="submit">${I('plus')}Add</button></div>
+        <p class="hint">Only your Eligo changes. To add them for everyone, <a href="#community/suggest">suggest them</a>.</p></form></div>`;
   },
   place(o) {
     const n = o.ch, ps = new Map<any, any>(placesOf(n) as any);
-    return dlgHead(`Where ${esc(n)} belongs`) + `<div class="db"><p class="hint">Their videos show up in every genre and sub-genre you switch on. This only changes your genretube.</p>
+    return dlgHead(`Where ${esc(n)} belongs`) + `<div class="db"><p class="hint">Their videos show up in every genre and sub-genre you switch on. This only changes your Eligo.</p>
       <div class="pgl">${GENRES.map(g => { const on = ps.has(g.id), ss = ps.get(g.id) || []; return `<div class="pgi${on ? ' on' : ''}" style="--g:${g.hue}"><div class="pgh"><b>${gdot(g.id)}${g.name}</b><button class="sw" role="switch" aria-checked="${on}" aria-label="${esc(n)} in ${g.name}" data-plg="${g.id}"></button></div>${on ? `<div class="chips">${g.subs.map(x => `<button class="chip" data-pls="${g.id}/${x[0]}" aria-pressed="${ss.includes(x[0])}">${ss.includes(x[0]) ? I('check') : I('plus')}${esc(x[1])}</button>`).join('')}</div>` : ''}</div>`; }).join('')}</div></div>
       <div class="df"><button class="btn w" data-dlgclose>Done</button></div>`;
   },
@@ -630,7 +630,7 @@ document.addEventListener('click', e => {
   if (m && !m.hidden && !e.target.closest('#menu') && !(t && t.dataset.menu)) { closeMenu(); if (!t || !t.closest('#menu')) { if (e.target.id === 'scrim') return; } }
   const ps: any = document.getElementById('psheet'); if (ps && !ps.hidden && !e.target.closest('#psheet') && !(t && t.dataset.psheet !== undefined)) ps.hidden = true;
   if (!t) return; const d = t.dataset;
-  if (d.menu) { e.preventDefault(); if (menuFor === t) { closeMenu(); return; } closeMenu(); if (!vid(d.menu)) { snack('This video isn’t in genretube yet. Vote on it first.'); return; } openMenu(t, videoMenu(d.menu)); return; }
+  if (d.menu) { e.preventDefault(); if (menuFor === t) { closeMenu(); return; } closeMenu(); if (!vid(d.menu)) { snack('This video isn’t in Eligo yet. Vote on it first.'); return; } openMenu(t, videoMenu(d.menu)); return; }
   if (d.chmenu) { e.preventDefault(); closeMenu(); openMenu(t, creatorMenu(d.chmenu, d.g, d.s)); return; }
   if (d.savepl) { e.preventDefault(); openMenu(t, plMenu(d.savepl)); return; }
   if (d.mi) {
@@ -652,7 +652,7 @@ document.addEventListener('click', e => {
     if (act === 'mutesub') { S.p.mutedSub.push(v.s); save(); rerender(); snack(`${esc(subName(v.g, v.s))} is muted.`, () => { S.p.mutedSub = S.p.mutedSub.filter(x => x !== v.s); save(); rerender(); }); return; }
     // a slop report stays on this device for now: the video is hidden and remembered, nothing is sent anywhere
     if (act === 'report') { S.p.hidden.push(id); (S.p.slopReports = S.p.slopReports || []).push(id); save(); rerender(); snack('Hidden as slop. Reports stay on this device for now.', () => { S.p.hidden = S.p.hidden.filter(x => x !== id); S.p.slopReports = S.p.slopReports.filter(x => x !== id); save(); rerender(); }); return; }
-    if (act === 'dl') { fetch(`/api/download/${id}?h=720`).then(r => r.json()).then(j => snack(j && j.error ? esc(j.error) : 'Downloading in 720p to Downloads/genretube')).catch(() => snack('The download didn’t start')); return; }
+    if (act === 'dl') { fetch(`/api/download/${id}?h=720`).then(r => r.json()).then(j => snack(j && j.error ? esc(j.error) : 'Downloading in 720p to Downloads/Eligo')).catch(() => snack('The download didn’t start')); return; }
     if (act === 'share') { const u = `https://youtu.be/${id}`; if (navigator.share) navigator.share({ title: v ? v.t : '', url: u }).catch(() => {}); else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(() => snack('Link copied'), () => snack(esc(u))); else snack(esc(u)); return; }
     return;
   }
@@ -721,7 +721,7 @@ document.addEventListener('click', e => {
   if (d.wrestore !== undefined) { const i: any = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
     i.onchange = () => { const f = i.files && i.files[0]; if (!f) return; const r = new FileReader();
       r.onload = () => { let x = null; try { x = JSON.parse(r.result as string); } catch (er) { x = null; }
-        if (!x || x.v !== 2 || !Array.isArray(x.hist)) { snack('That file isn’t a genretube export'); return; }
+        if (!x || x.v !== 2 || !Array.isArray(x.hist)) { snack('That file isn’t an Eligo export'); return; }
         x.onb = 1; const ok = window.gtStore ? gtStore.set('gt.app.v1', JSON.stringify(x)) : (localStorage.setItem('gt.app.v1', JSON.stringify(x)), true);
         if (!ok) { snack('Couldn’t restore: storage is full'); return; }
         try { localStorage.removeItem('genretube.v1'); } catch (er) { /* rebuilt from the library on load */ }

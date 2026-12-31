@@ -9,7 +9,7 @@ use std::collections::{HashMap, HashSet};
 use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
-const UA: &str = "genretube/0.5 (personal reader; https://localhost) python-urllib";
+const UA: &str = "eligo/0.5 (personal reader; https://localhost) rust";
 
 fn cache() -> &'static Mutex<HashMap<String, (f64, String)>> {
     static C: OnceLock<Mutex<HashMap<String, (f64, String)>>> = OnceLock::new();

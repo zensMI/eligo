@@ -14,7 +14,7 @@ use std::time::Duration;
 
 pub const LONG: i64 = 8 * 60;
 pub const KEEP: i64 = 4 * 60;
-pub const UA: &str = "Mozilla/5.0 (genretube catalog builder)";
+pub const UA: &str = "Mozilla/5.0 (eligo catalog builder)";
 const TE: [&str; 4] = ["computing", "science", "ideas", "engineering"];
 
 pub fn score_text(text: &str, only: Option<&str>) -> Vec<((String, String), usize)> {

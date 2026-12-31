@@ -85,7 +85,7 @@ const LIST0 = new URLSearchParams(location.search).get('list') || '', ORD0 = new
 let W, CUES = [], SBSEG = [], CM = { count: '', list: [] }, NX = {}, VD = {}, CR = {}, GN = {}, GT_CHIPS = [], RT = { main: null, topics: [] }, RA = {}, GT_SRC = null;
 (async function boot() {
     const box = document.getElementById('app');
-    const fail = msg => { const e = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); box.innerHTML = `<div class="wfail"><h1>This video didn’t load</h1><p>${e(msg)}</p><p><a href="#" onclick="location.reload();return false">Try again</a> · <a href="home.html">Back to genretube</a></p></div>`; };
+    const fail = msg => { const e = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); box.innerHTML = `<div class="wfail"><h1>This video didn’t load</h1><p>${e(msg)}</p><p><a href="#" onclick="location.reload();return false">Try again</a> · <a href="home.html">Back to Eligo</a></p></div>`; };
     if (!/^[\w-]{11}$/.test(VID0)) {
         fail('The link has no video in it.');
         return;
@@ -167,7 +167,7 @@ let W, CUES = [], SBSEG = [], CM = { count: '', list: [] }, NX = {}, VD = {}, CR
             // back) and Open in YouTube; signed in and still refused, Open in YouTube
             if (window.GTNative && /confirm your age|age[- ]restricted|inappropriate for some users/i.test(e.message || '')) {
                 const N = window.GTNative, inn = !!(N.signedIn && N.signedIn()), canIn = !inn && !!N.signIn;
-                box.innerHTML = `<div class="wfail"><h1>This video is for adults only</h1><p>${inn ? 'You’re signed in, but YouTube still won’t send this video to genretube.' : 'YouTube shows it only to a signed-in account that’s 18 or over.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px">${canIn ? '<button class="btn sm w" data-agein>Sign in</button>' : ''}${N.openExternal ? `<button class="btn sm${canIn ? '' : ' w'}" data-ageyt>Open in YouTube</button>` : ''}</div><p><a href="home.html">Back to genretube</a></p></div>`;
+                box.innerHTML = `<div class="wfail"><h1>This video is for adults only</h1><p>${inn ? 'You’re signed in, but YouTube still won’t send this video to Eligo.' : 'YouTube shows it only to a signed-in account that’s 18 or over.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px">${canIn ? '<button class="btn sm w" data-agein>Sign in</button>' : ''}${N.openExternal ? `<button class="btn sm${canIn ? '' : ' w'}" data-ageyt>Open in YouTube</button>` : ''}</div><p><a href="home.html">Back to Eligo</a></p></div>`;
                 box.addEventListener('click', ev => {
                     const a = ev.target.closest('[data-agein],[data-ageyt]');
                     if (!a)
@@ -512,7 +512,7 @@ let W, CUES = [], SBSEG = [], CM = { count: '', list: [] }, NX = {}, VD = {}, CR
     // remember an outside video so You and History can show it
     if (!cat)
         SH.vx[W.id] = { id: W.id, t: W.t, cid: W.cid, ch: W.ch, av: W.av, dur: W.dur, views: W.views, pub: W.pub, g: W.g, s: W.s };
-    document.title = W.t + ' · genretube';
+    document.title = W.t + ' · Eligo';
     const sc = document.createElement('script');
     sc.src = 'watch-app.js';
     sc.onload = () => { const gs = document.createElement('script'); gs.src = 'watch-gestures.js'; document.body.appendChild(gs); const gx = document.createElement('script'); gx.src = 'watch-extras.js'; gx.onload = () => { const px = document.createElement('script'); px.src = 'paths-watch.js'; px.onload = px.onerror = () => { const sx = document.createElement('script'); sx.src = 'series-watch.js'; document.body.appendChild(sx); }; document.body.appendChild(px); }; document.body.appendChild(gx); };
@@ -532,7 +532,7 @@ let W, CUES = [], SBSEG = [], CM = { count: '', list: [] }, NX = {}, VD = {}, CR
         sbP.then(x => { SBSEG = (Array.isArray(x) ? x : []).map(y => ({ c: y.category, a: y.segment[0], b: y.segment[1] })).filter(y => y.b > y.a); whenUp(() => { if (typeof sbMarks === 'function')
             sbMarks(); }); });
     daP.then(t => { if (t && t !== W.t)
-        whenUp(() => { W.t0 = W.t; W.t = t; document.title = t + ' · genretube'; document.querySelectorAll('.wt,.ptt,.dtt').forEach(e => { e.textContent = t; }); }); });
+        whenUp(() => { W.t0 = W.t; W.t = t; document.title = t + ' · Eligo'; document.querySelectorAll('.wt,.ptt,.dtt').forEach(e => { e.textContent = t; }); }); });
     if (late.rd)
         ryd.then(x => whenUp(() => { if (x && (x.likes || x.dislikes)) {
             if (!W.likes)

@@ -1,5 +1,5 @@
 'use strict';
-/* genretube player v3. Streams come from server.py (yt-dlp on this computer): no ads, no YouTube player.
+/* Eligo player v3. Streams come from server.py (yt-dlp on this computer): no ads, no YouTube player.
    YouTube serves high quality as separate picture and sound files. The SOUND is the clock: it keeps playing in a
    background tab, in the mini player and in picture-in-picture; the picture follows it and catches up when you look.
    One Engine per open video. It survives page changes (that is the mini player) and is destroyed exactly once.
@@ -447,7 +447,7 @@ window.player = (() => {
         ${ns.length ? `<ol class="nl">${ns.map(n => `<li><button class="ts" data-seek="${Math.floor(n.t)}">${fmt(n.t)}</button><span>${esc(n.x)}</span><button class="btn g icon sm" data-ndel="${n.at}" aria-label="Delete note">${I('x')}</button></li>`).join('')}</ol>` : '<p class="wpe">Notes are saved on this device. All of them are in <a href="#notes">Library › Notes</a>.</p>'}`;
     } else if (panel === 'together') {
       const n = WT.conns.length;
-      box.innerHTML = head('Watch together') + (WT.peer ? `<div class="wtbox">${WT.code ? `<p>Room code</p><b class="wtcode num">${WT.code}</b><p class="wpe">Your friend opens genretube, goes to Watch together and types this code. Play, pause, seeking and the video you open stay in sync.</p>` : ''}
+      box.innerHTML = head('Watch together') + (WT.peer ? `<div class="wtbox">${WT.code ? `<p>Room code</p><b class="wtcode num">${WT.code}</b><p class="wpe">Your friend opens Eligo, goes to Watch together and types this code. Play, pause, seeking and the video you open stay in sync.</p>` : ''}
           <p class="wtst">${WT.err ? esc(WT.err) : n ? `${n + 1} people watching` : WT.code ? 'Waiting for someone to join…' : 'Connecting…'}</p><button class="btn g" data-wt="leave">Leave</button></div>`
         : `<div class="wtbox"><button class="btn w" data-wt="host">Start a room</button><form class="nform" data-wtjoin><input type="text" id="wtcode" placeholder="Or type a friend's code" aria-label="Room code" maxlength="8" autocapitalize="characters"><button class="btn g sm" type="submit">Join</button></form>
           <p class="wpe">No account. Each of you streams the video on your own computer; only play, pause and position travel between you (through PeerJS's free relay to connect, then directly).</p></div>`);
@@ -523,7 +523,7 @@ window.player = (() => {
     const t = String(e.message || e);
     if (/429|too many/i.test(t)) return 'YouTube is limiting this computer for a while (too many requests). Try again later.';
     if (/bot|sign in/i.test(t)) return 'YouTube asked this computer to prove it is not a bot. Try again later.';
-    if (/Failed to fetch|NetworkError|network/i.test(t)) return 'The genretube server is not running. Start it with <code>python server.py</code>.';
+    if (/Failed to fetch|NetworkError|network/i.test(t)) return 'The Eligo server is not running. Open the app again.';
     return esc(t.slice(0, 160));
   }
   function idle() {
@@ -576,7 +576,7 @@ window.player = (() => {
   function mediaSession() {
     if (!('mediaSession' in navigator) || !E) return;
     const ms = navigator.mediaSession;
-    try { ms.metadata = new MediaMetadata({ title: E.w.t, artist: E.w.ch, album: 'genretube', artwork: [{ src: `https://i.ytimg.com/vi/${E.w.id}/hqdefault.jpg`, sizes: '480x360', type: 'image/jpeg' }] }); } catch (_) { /* old browser */ }
+    try { ms.metadata = new MediaMetadata({ title: E.w.t, artist: E.w.ch, album: 'Eligo', artwork: [{ src: `https://i.ytimg.com/vi/${E.w.id}/hqdefault.jpg`, sizes: '480x360', type: 'image/jpeg' }] }); } catch (_) { /* old browser */ }
     const set = (a, f) => { try { ms.setActionHandler(a, f); } catch (_) { /* unsupported action */ } };
     set('play', () => E && E.play()); set('pause', () => E && E.pause());
     set('seekbackward', d => E && E.seek(E.t - ((d && d.seekOffset) || 10))); set('seekforward', d => E && E.seek(E.t + ((d && d.seekOffset) || 10)));
@@ -788,7 +788,7 @@ window.player = (() => {
     if ($('kbd')) { $('kbd').remove(); return; }
     const K = [['Playback', [['k / space', 'Play or pause'], ['j / l', 'Back / forward 10 s'], ['← / →', 'Back / forward 5 s'], [', / .', 'One frame (while paused)'], ['0 – 9', 'Jump to 0–90%'], ['Home / End', 'Start / end'], ['< / >', 'Slower / faster'], ['ctrl + ← / →', 'Previous / next chapter'], ['shift + n', 'Next video'], ['shift + p', 'Previous video']]],
       ['Sound and view', [['↑ / ↓', 'Volume up / down'], ['m', 'Mute'], ['f', 'Full screen'], ['t', 'Theater mode'], ['i', 'Mini player'], ['c', 'Captions on or off'], ['+ / −', 'Caption size'], ['b', 'Caption background']]],
-      ['genretube extras', [['n', 'Add a note here'], ['[ / ]', 'Set A / set B for repeat'], ['\\', 'Turn A–B repeat off'], ['/', 'Search'], ['?', 'This list']]]];
+      ['Eligo extras', [['n', 'Add a note here'], ['[ / ]', 'Set A / set B for repeat'], ['\\', 'Turn A–B repeat off'], ['/', 'Search'], ['?', 'This list']]]];
     const d: any = document.createElement('div'); d.className = 'kbd'; d.id = 'kbd'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Keyboard shortcuts');
     d.innerHTML = `<div class="kbdc"><div class="wph"><h2>Keyboard shortcuts</h2><button class="btn g icon sm" data-kbdx aria-label="Close">${I('x')}</button></div><div class="kbg">${K.map(([h, l]) => `<section><h3>${h}</h3><dl>${(l as any).map(([k, x]) => `<div><dt>${k.split(' / ').map(s => `<kbd>${s}</kbd>`).join(' ')}</dt><dd>${x}</dd></div>`).join('')}</dl></section>`).join('')}</div></div>`;
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-kbdx]')) d.remove(); });

@@ -1,4 +1,4 @@
-/* genretube Home, phone: the approved Home board (design-lab/home, 24 Dec). Loaded after vui.css on Home only.
+/* Eligo Home, phone: the approved Home board (design-lab/home, 24 Dec). Loaded after vui.css on Home only.
    Looks only: every class name and id stays as it is, so the laptop app reads the same markup.
    Page rules sit under [data-pv=home] .h6 so Genres, You and the other pages in this shell keep their look. */
 /* a list's video count, written into its caption for the phone's Home; hidden everywhere else */

@@ -1,5 +1,5 @@
 'use strict';
-/* genretube Music: Replay. Your listening for a week, a month, a year or all time, and a story of it to share.
+/* Eligo Music: Replay. Your listening for a week, a month, a year or all time, and a story of it to share.
    Music's own Replay page (pStats in music.js) stays there as the fallback; this file draws it when loaded, with the same
    parts plus weeks and years, top albums, your busiest day, and an eight-slide story. Each slide can be shared as a
    picture (1080 x 1920), and the last one is a poster of the whole period.
@@ -60,7 +60,7 @@
                 P.prevId = '';
         }
         P.short = P.k === 'all' ? 'your listening' : P.k === 'w' ? 'your week' : P.k === 'm' ? 'your ' + P.mon : 'your ' + P.y;
-        P.share = P.k === 'all' ? 'My listening on genretube' : P.k === 'w' ? 'My week on genretube' : P.k === 'm' ? `My ${P.mon} on genretube` : `My ${P.y} on genretube`;
+        P.share = P.k === 'all' ? 'My listening on Eligo' : P.k === 'w' ? 'My week on Eligo' : P.k === 'm' ? `My ${P.mon} on Eligo` : `My ${P.y} on Eligo`;
         return P;
     }
     /* ---------- the numbers ---------- */
@@ -516,7 +516,7 @@
         x.fillStyle = '#fff';
         x.font = '700 38px Inter, sans-serif';
         x.textAlign = 'left';
-        x.fillText('genretube', PADX, H - 96);
+        x.fillText('Eligo', PADX, H - 96);
         x.globalAlpha = .6;
         x.font = '600 34px Inter, sans-serif';
         x.textAlign = 'right';
@@ -663,7 +663,7 @@
         x.fillStyle = '#fff';
         x.globalAlpha = .9;
         x.font = '700 44px Inter, sans-serif';
-        x.fillText(P.k === 'all' ? 'genretube · All time' : 'genretube · ' + P.label, PADX, 230);
+        x.fillText(P.k === 'all' ? 'Eligo · All time' : 'Eligo · ' + P.label, PADX, 230);
         x.globalAlpha = 1;
         x.font = '800 250px Inter, sans-serif';
         x.fillText(Math.round(S.mins).toLocaleString('en-US'), PADX - 10, 500);
@@ -702,7 +702,7 @@
         x.globalAlpha = 1;
         x.globalAlpha = .85;
         x.font = '700 38px Inter, sans-serif';
-        x.fillText('genretube', PADX, H - 96);
+        x.fillText('Eligo', PADX, H - 96);
         x.globalAlpha = 1;
         return c;
     }

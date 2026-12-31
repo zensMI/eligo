@@ -1,6 +1,6 @@
 {
-  "name": "genretube",
-  "short_name": "genretube",
+  "name": "Eligo",
+  "short_name": "Eligo",
   "description": "YouTube by genre, without ads or slop.",
   "id": "/home.html",
   "start_url": "/home.html",

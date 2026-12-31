@@ -1,5 +1,5 @@
 'use strict';
-/* genretube Music, Studio (studio-a): Your day (the top card), On this day, Mix recipes, Smart playlists, Discography runs
+/* Eligo Music, Studio (studio-a): Your day (the top card), On this day, Mix recipes, Smart playlists, Discography runs
    and the Song diary. Approved board: design-lab/music/makers.html (look and wording). Plugs into music-studio.js.
    Everything is made on this device from your own listening (ST.plays, ST.log, ST.liked, ST.artists) and YouTube
    Music's catalogue (/api/m/...). Saved data lives in ST.studio (day, recipes, smart, runs, diary, years). */
@@ -443,7 +443,7 @@
     }
     if (!R.length) {
       const top = logs().length >= 20 ? topArtists(1)[0] : null;
-      el.innerHTML = `<div class="sa-ln"><div class="sa-empty"><b>Pick an artist to work through</b><span>genretube plays their albums in order and keeps your place.</span><button data-sa="${top ? 'runtop' : 'runpick'}">${top ? `Start a run: ${esc(top.n)}` : 'Start a run'}</button></div></div>`;
+      el.innerHTML = `<div class="sa-ln"><div class="sa-empty"><b>Pick an artist to work through</b><span>Eligo plays their albums in order and keeps your place.</span><button data-sa="${top ? 'runtop' : 'runpick'}">${top ? `Start a run: ${esc(top.n)}` : 'Start a run'}</button></div></div>`;
       el._top = top; return;
     }
     shelfLink(el, 'See all', 'st-runs');
@@ -661,7 +661,7 @@
     topArtists(8).forEach(a => push(a.id, a.n, ''));
     (ST.artists || []).slice(0, 8).forEach(a => push(a.id, a.n, a.th));
     const li = s => `<button class="sa-opt" data-sa="runstart" data-id="${esc(s.id)}" data-n="${esc(s.n)}" data-th="${esc(s.th || '')}"><span class="pic">${s.th ? `<img src="${esc(s.th)}" alt="">` : ''}</span><span class="t"><b>${esc(s.n)}</b><span>${nPlaysOf(s.id)}</span></span></button>`;
-    sheet(`<h3>Start a run</h3><p>Pick an artist to work through. genretube plays their albums in order and keeps your place.</p><div class="sa-srch">${I('search')}<input class="sa-in" data-o="sq" placeholder="Search artists" autocomplete="off"></div><div data-o="sres">${sug.map(li).join('')}</div>`);
+    sheet(`<h3>Start a run</h3><p>Pick an artist to work through. Eligo plays their albums in order and keeps your place.</p><div class="sa-srch">${I('search')}<input class="sa-in" data-o="sq" placeholder="Search artists" autocomplete="off"></div><div data-o="sres">${sug.map(li).join('')}</div>`);
     sug.filter(s => !s.th).forEach(s => artist(s.id).then(A => { const b: any = document.querySelector(`#sheet [data-sa=runstart][data-id="${CSS.escape(s.id)}"]`); const t = thumbOf(A); if (b && t) { b.dataset.th = t; $('.pic', b).innerHTML = `<img src="${esc(t)}" alt="">`; } }).catch(() => { }));
     const q = $('#sheet [data-o=sq]'); let qt = 0;
     q.addEventListener('input', () => {

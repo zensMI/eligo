@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Following · genretube</title>
+<title>Following · Eligo</title>
 
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
 <style>/* density .85 */
@@ -377,7 +377,7 @@ h1,h2,h3{text-wrap:balance}.mchips{display:flex;gap:6px;overflow-x:auto;scrollba
 <body>
 <script src="shell.js"></script>
 <header class="top"><div class="in col">
-  <a class="logo" href="home.html"><i></i>genretube</a>
+  <a class="logo" href="home.html"><i></i>Eligo</a>
   <nav class="nav" aria-label="Main"><a href="home.html">Home</a><a href="index.html#genres">Genres</a><a href="following.html" aria-current="page">Following</a><a href="index.html#you">You</a></nav>
   <a class="sbox" href="index.html#search" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
   <a class="ib s" href="index.html#search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
@@ -527,7 +527,7 @@ const empty=()=>{const gs=new Set(SH.gfol||[]);const pick=PD.ch.filter(c=>c.v===
   const seen=new Set(),top=[];for(const c of pick){if(seen.has(c.g))continue;seen.add(c.g);top.push(c);if(top.length>=6)break;}
   for(const c of pick){if(top.length>=6)break;if(!top.includes(c))top.push(c);}   // one per genre first, then fill up
   return `<div class="empty">New videos from creators you follow show up here.<button class="btn w" data-add>${I('plus')}Add a creator</button></div>`
-  +(top.length?`<section class="msec"><div class="mh"><h2>Popular on genretube</h2></div><p>Each one passed the slop check.</p><div class="mlist">${top.map(c=>`<a class="mrow" href="index.html#c/${c.id}" style="text-decoration:none;color:inherit">${av({av:c.av||''},48)}<span style="min-width:0"><span class="h">${esc(c.n)}</span><span class="p">${esc((GEN[c.g]||{}).name||'')}${fN(c.su)?' · '+fN(c.su)+' subscribers':''}</span></span></a>`).join('')}</div></section>`:'');};
+  +(top.length?`<section class="msec"><div class="mh"><h2>Popular on Eligo</h2></div><p>Each one passed the slop check.</p><div class="mlist">${top.map(c=>`<a class="mrow" href="index.html#c/${c.id}" style="text-decoration:none;color:inherit">${av({av:c.av||''},48)}<span style="min-width:0"><span class="h">${esc(c.n)}</span><span class="p">${esc((GEN[c.g]||{}).name||'')}${fN(c.su)?' · '+fN(c.su)+' subscribers':''}</span></span></a>`).join('')}</div></section>`:'');};
 
 /* ---------- manage ---------- */
 function manage(){
@@ -636,7 +636,7 @@ let io;
 function render(o={}){
   const sl=($('#strip')||{}).scrollLeft||0,cl=($('#chips')||{}).scrollLeft||0,y=scrollY;
   $('#app').innerHTML=ST.view==='manage'?manage():header()+strip()+cbar()+`<div id="feed">${feed()}</div>`;
-  document.title=ST.view==='manage'?'Manage · Following · genretube':'Following · genretube';
+  document.title=ST.view==='manage'?'Manage · Following · Eligo':'Following · Eligo';
   const s=$('#strip');if(s){s.style.scrollBehavior='auto';s.scrollLeft=o.resetStrip?0:sl;s.style.scrollBehavior='';s.addEventListener('scroll',arrows,{passive:true});arrows();}
   const c=$('#chips');if(c){c.scrollLeft=cl;const p=c.querySelector('[aria-pressed=true]');if(p&&o.chip){const r=p.getBoundingClientRect(),cr=c.getBoundingClientRect();if(r.left<cr.left||r.right>cr.right)c.scrollLeft+=r.left-cr.left-40;}}
   if(o.top)scrollTo(0,0);else{scrollTo(0,y);

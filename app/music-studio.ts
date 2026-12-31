@@ -1,5 +1,5 @@
 'use strict';
-/* genretube Music: Studio (approved board design-lab/music/makers.html). The tab between Listen Now and Search: music you
+/* Eligo Music: Studio (approved board design-lab/music/makers.html). The tab between Listen Now and Search: music you
    make. This file is only the page and its shelves; each tool is in its own file and plugs in with GTStudio.add().
 
    GTStudio.add(id, { shelf, order, render(el, tok) })   a piece of the Studio page. shelf is one of SHELVES below;

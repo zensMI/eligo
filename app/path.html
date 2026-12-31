@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Path · genretube</title>
+<title>Path · Eligo</title>
 
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
 <style>
@@ -174,7 +174,7 @@ svg{width:18.5px;height:18.5px;fill:none;stroke:currentColor;stroke-width:1.8;st
 
   function draw() {
     const dn = doneSet(), L = P.line(p), list = order(), A = P.AX[p.axis], a = art();
-    document.title = 'Path: ' + p.main + ' · genretube';
+    document.title = 'Path: ' + p.main + ' · Eligo';
     let last = null;
     const rows = L.map(e => { const lab = e.tag !== last ? e.tag : ''; last = e.tag; return row(e, lab, dn); }).join('');
     // a ruler for a timeline: where you are between the first step and the last

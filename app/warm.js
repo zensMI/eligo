@@ -1,5 +1,5 @@
 /* Start a video's stream lookup the moment a finger or pointer lands on it (or hovers it), so Watch opens with the
-   streams already found and YouTube's video server already connected. Works on Home, the genretube pages and Following. */
+   streams already found and YouTube's video server already connected. Works on Home, the Eligo pages and Following. */
 (function () {
     const done = new Set(), hosts = new Set();
     const idOf = el => {

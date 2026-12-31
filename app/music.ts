@@ -1,4 +1,4 @@
-/* genretube Music: Listen Now, Search, Library, albums, artists and Now Playing, on YouTube Music's catalogue
+/* Eligo Music: Listen Now, Search, Library, albums, artists and Now Playing, on YouTube Music's catalogue
    (android/gt-music.js answers /api/m/*). One <audio> plays songs; Video swaps in the song's official video.
    Everything personal (likes, plays, saved albums, settings) stays in this phone's storage. */
 'use strict';
@@ -751,7 +751,7 @@
   let sideH = '';
   function chrome() {
     const r = route().k, tab = /^st-/.test(r) ? 'studio' : /^(album|artist|cat|mood|mix|podcasts|books|show|book|radio)$/.test(r) ? (LASTTAB || 'listen') : /^(liked|recent|albums|artists|stats|downloads|pls|pl|genres)$/.test(r) ? 'library' : r;
-    const sh = `<div class="brand"><img src="icons/icon-192.png" alt="">genretube</div>${modeSw()}
+    const sh = `<div class="brand"><img src="icons/icon-192.png" alt="">Eligo</div>${modeSw()}
       <nav>${ROUTES.map(([k, n, i]) => `<a href="#${k}">${k === 'listen' ? listenIc(false) : ic(i)}${n}</a>`).join('')}</nav>
       <div class="eyb">Your library</div>
       <a class="pl" href="#liked"><img src="${esc(ST.liked[0] ? art(ST.liked[0]) : 'icons/icon-192.png')}" alt="">Liked songs</a>
@@ -1300,7 +1300,7 @@
         + recentH
         + `<div id="foryou">${skel(2)}</div><div id="moodrow"></div><div id="albs"></div><div id="dial"></div><div id="mem"></div><div id="upnext"></div><div id="mvids"></div>`
         + `<div id="tgc">${tg}</div><div id="shows"></div><div id="lives"></div><div id="comm"></div><div id="afy"></div><div id="ytm"></div>`
-        + `<p class="note"><img src="icons/icon-192.png" alt="">${lo ? `This week genretube left out ${lo} re-uploads, sped-up versions and AI covers.` : 'genretube leaves out re-uploads, sped-up versions and AI covers.'}</p>`;
+        + `<p class="note"><img src="icons/icon-192.png" alt="">${lo ? `This week Eligo left out ${lo} re-uploads, sped-up versions and AI covers.` : 'Eligo leaves out re-uploads, sped-up versions and AI covers.'}</p>`;
     } catch (e) {
       console.error('[music] Listen Now could not be drawn', e);
       main.innerHTML = (wide() ? listenHead() : `<div class="mrow">${modeSw()}${setBtn}</div>`) + errBox('Music could not load. Check your connection.', 'reload') + dlShelf(); meshTint();
@@ -2741,7 +2741,7 @@
       top ? `<div class="slide"><div class="bgm" style="background:${hero ? `url(${esc(hero)}) center/cover` : '#1c1c1e'}"></div><div class="bgm" style="background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.85))"></div><h5>Your top artist</h5><p class="bigname">${esc(top.n)}</p><p class="sm">${top.c} play${top.c === 1 ? '' : 's'}, more than anyone else this month.</p></div>` : '',
       `<div class="slide"><div class="bgm" style="background:radial-gradient(70% 50% at 50% 30%,#30d158,transparent 70%),radial-gradient(60% 60% at 50% 100%,#0a84ff,transparent 70%),#00100a"></div><h5>Your listening type</h5><p class="bigname" style="margin-top:30px">${esc(ty)}</p><p>${esc(why)}</p></div>`,
       song ? `<div class="slide"><div class="bgm" style="background:radial-gradient(80% 60% at 50% 20%,#ff9f0a,transparent 60%),#140800"></div><h5>Your song of the month</h5><img class="scov" src="${esc(hiArt(song.tr))}" alt=""><p>${esc(song.tr.t)}</p><p class="sm">${esc(an(song.tr))} · played ${song.c} time${song.c === 1 ? '' : 's'}</p></div>` : '',
-      `<div class="slide"><div class="bgm" style="background:linear-gradient(160deg,#1c1c1e,#000)"></div><h5>Share your ${mon}</h5><div class="scard"><div class="sc1">genretube · ${mon}</div><div class="sc2">${mins.toLocaleString('en-US')}</div><div class="sc3">minutes</div><div class="sc4">${heroes.filter(Boolean).map(u => `<img src="${esc(u)}" alt="">`).join('')}</div><div class="sc5">${esc(ty)}</div></div><div class="btns" style="margin-top:auto"><button class="pill press" data-a="storyshare">${ic('share')}Share</button></div></div>`
+      `<div class="slide"><div class="bgm" style="background:linear-gradient(160deg,#1c1c1e,#000)"></div><h5>Share your ${mon}</h5><div class="scard"><div class="sc1">Eligo · ${mon}</div><div class="sc2">${mins.toLocaleString('en-US')}</div><div class="sc3">minutes</div><div class="sc4">${heroes.filter(Boolean).map(u => `<img src="${esc(u)}" alt="">`).join('')}</div><div class="sc5">${esc(ty)}</div></div><div class="btns" style="margin-top:auto"><button class="pill press" data-a="storyshare">${ic('share')}Share</button></div></div>`
     ].filter(Boolean);
     let el = $('#story'); if (!el) { el = document.createElement('div'); el.id = 'story'; document.body.appendChild(el); }
     el.innerHTML = `<div class="bars">${slides.map(() => '<i><b></b></i>').join('')}</div><button class="sx" data-a="storyx" aria-label="Close">${ic('x')}</button>${slides.join('')}`;
@@ -2773,7 +2773,7 @@
   function shareCanvas(c, text) {
     const b64 = c.toDataURL('image/png').split(',')[1];
     try { if (window.GTNative && GTNative.shareImage) { GTNative.shareImage(b64, text || ''); return; } } catch (e) { /* fall through */ }
-    const a: any = document.createElement('a'); a.href = 'data:image/png;base64,' + b64; a.download = 'genretube.png'; a.click(); toast('Image saved');
+    const a: any = document.createElement('a'); a.href = 'data:image/png;base64,' + b64; a.download = 'eligo.png'; a.click(); toast('Image saved');
   }
   async function storyShare() {
     if (!STORY) return; toast('Making your image');
@@ -2781,14 +2781,14 @@
     x.fillStyle = '#000'; x.fillRect(0, 0, 1080, 1350);
     const g = x.createLinearGradient(0, 0, 1080, 1350); g.addColorStop(0, '#ff375f'); g.addColorStop(1, '#5e5ce6');
     rrect(x, 90, 140, 900, 1070, 64); x.fillStyle = g; x.fill();
-    x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '700 40px Inter, sans-serif'; x.fillText('genretube · ' + mon, 160, 250);
+    x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '700 40px Inter, sans-serif'; x.fillText('Eligo · ' + mon, 160, 250);
     x.fillStyle = '#fff'; x.font = '800 200px Inter, sans-serif'; x.fillText(Math.round(S.mins).toLocaleString('en-US'), 150, 480);
     x.font = '650 44px Inter, sans-serif'; x.fillText('minutes', 160, 550);
     const ims = await Promise.all(heroes.filter(Boolean).map(bitmap));
     ims.filter(Boolean).forEach((im, i) => { x.save(); x.beginPath(); x.arc(250 + i * 190, 760, 80, 0, Math.PI * 2); x.clip(); cover(x, im, 170 + i * 190, 680, 160, 160); x.restore(); });
     x.font = '750 60px Inter, sans-serif'; x.fillText(ty, 160, 1000);
     x.font = '600 36px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(S.arts.slice(0, 3).map(a => a.n).join(' · ').slice(0, 48), 160, 1070);
-    shareCanvas(c, `My ${mon} on genretube`);
+    shareCanvas(c, `My ${mon} on Eligo`);
   }
 
   /* lyric cards: pick lines, pick a background, share the picture */
@@ -2804,7 +2804,7 @@
   function paintCard() {
     const tr = ST.cur, q = LCARD.L.filter(l => LCARD.sel.has(l[0])).map(l => l[1]).join(' '), light = LCARD.bg === 'paper' || LCARD.bg === 'gold';
     GTMusic.sheet(`<div class="lcs"><div class="eyb">Share lyrics</div><p class="s2">Tap a line to add or take it out</p>
-      <div class="card${light ? ' lt' : ''}" style="${LCARD.bg === 'cover' ? '' : `background:${CARDBG[LCARD.bg]}`}">${LCARD.bg === 'cover' ? `<div class="cb" style="background-image:url(${esc(art(tr))})"></div>` : ''}<div class="hd"><img src="${esc(art(tr))}" alt=""><div><b>${esc(tr.t)}</b><span>${esc(an(tr))}</span></div></div><q>${esc(q || 'Pick a line below')}</q><div class="ft"><img src="icons/icon-192.png" alt="">genretube</div></div>
+      <div class="card${light ? ' lt' : ''}" style="${LCARD.bg === 'cover' ? '' : `background:${CARDBG[LCARD.bg]}`}">${LCARD.bg === 'cover' ? `<div class="cb" style="background-image:url(${esc(art(tr))})"></div>` : ''}<div class="hd"><img src="${esc(art(tr))}" alt=""><div><b>${esc(tr.t)}</b><span>${esc(an(tr))}</span></div></div><q>${esc(q || 'Pick a line below')}</q><div class="ft"><img src="icons/icon-192.png" alt="">Eligo</div></div>
       <div class="sw">${Object.keys(CARDBG).map(b => `<button class="${LCARD.bg === b ? 'on' : ''}" data-cbg="${b}" style="background:${b === 'cover' ? `url(${esc(art(tr))}) center/cover` : CARDBG[b]}" aria-label="${b}"></button>`).join('')}</div>
       <div class="lcl">${LCARD.L.map(([i, t]) => `<button class="${LCARD.sel.has(i) ? 'on' : ''}" data-cl="${i}">${esc(t)}</button>`).join('')}</div>
       <div class="btns"><button class="pill g press" data-a="cardvideo" style="flex:1">${ic('play')}<span>Share video</span></button><button class="pill press" data-a="cardshare" style="flex:1">${ic('share')}Share image</button></div></div>`);
@@ -2835,7 +2835,7 @@
         x.globalAlpha = .32 + .68 * lit; x.fillText(w, cx, 480 + i * 86); cx += x.measureText(w + ' ').width; k++;
       }
     });
-    x.globalAlpha = .8; x.font = '700 32px Inter, sans-serif'; x.fillText('genretube', 160, 1140); x.globalAlpha = 1;
+    x.globalAlpha = .8; x.font = '700 32px Inter, sans-serif'; x.fillText('Eligo', 160, 1140); x.globalAlpha = 1;
     return total;
   }
   async function cardShare() {
@@ -2865,7 +2865,7 @@
       const b64 = await new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(blob); });
       if (GTNative.shareVideo(b64, mime, text)) return;
     }
-    const a: any = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `genretube-lyrics.${mime.startsWith('video/mp4') ? 'mp4' : 'webm'}`; a.click(); toast('Video saved');
+    const a: any = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `eligo-lyrics.${mime.startsWith('video/mp4') ? 'mp4' : 'webm'}`; a.click(); toast('Video saved');
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-cbg]'); if (b && LCARD) { LCARD.bg = b.dataset.cbg; paintCard(); return; }
@@ -2966,7 +2966,7 @@
   // o: { from: a downloaded list's key, kept: kept from listening, quiet: no note, now: past the Wi-Fi wait }. A song
   // downloaded with none of these was chosen by hand (it stays until you remove it)
   function download(list, o: any = {}) {
-    if (!CANDL) { if (!o.quiet) toast('Downloads work in the genretube app'); return; }
+    if (!CANDL) { if (!o.quiet) toast('Downloads work in the Eligo app'); return; }
     const W = DW();
     if (!o.from && !o.kept && !o.now) for (const tr of list) { W.own[tr.id] = 1; delete W.kept[tr.id]; delete W.skip[tr.id]; }
     const waiting = list.filter(tr => dwWaiting(tr.id));
@@ -3362,7 +3362,7 @@
   }
 
   /* ================= Make it yours: the player, the seek bar, skins, colour, backups ================= */
-  const SKINS: any = { genretube: 'genretube', mono: 'Monolith', glass: 'Liquid glass', warm: 'Warm paper' };
+  const SKINS: any = { genretube: 'Eligo', mono: 'Monolith', glass: 'Liquid glass', warm: 'Warm paper' };
   function applySkin(k?, sweep?) {
     const go = () => { const h: any = document.documentElement; Object.keys(SKINS).forEach(x => h.classList.toggle('skin-' + x, x === k && x !== 'genretube')); };
     if (sweep && document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) { document.documentElement.classList.add('sweep'); const v: any = document.startViewTransition(go); v.finished.finally(() => document.documentElement.classList.remove('sweep')); }
@@ -3389,8 +3389,8 @@
         <div class="chips" style="margin:14px 0 0;padding:0">${[['off', 'Off'], ['soft', 'Subtle'], ['strong', 'Strong']].map(([k, n]) => `<button class="chip${SET.tint === k ? ' on' : ''}" data-tintv="${k}">${n}</button>`).join('')}</div></div>
       <div class="sh"><h2>Backup</h2></div>
       <div class="fx"><p class="s" style="margin:0">Everything (library, playlists, stats, taste and settings) in one file. Restore it on any ${window.GT_DESKTOP ? 'phone or computer' : 'phone'}.</p>
-        <div class="bkf"><div class="ic2">.gtb</div><div><b>genretube-backup-${new Date().getDate()}-${MON[new Date().getMonth()].slice(0, 3).toLowerCase()}.gtb</b><span>${ST.liked.length} liked · ${ST.pls.length} playlist${ST.pls.length === 1 ? '' : 's'} · ${ST.log.length.toLocaleString('en-US')} plays</span></div></div>
-        ${window.GTNative && GTNative.saveText ? swt('autobk', 'Back up every week', SET.lastbk ? 'To Downloads/genretube. Last one ' + new Date(SET.lastbk).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'To Downloads/genretube on ' + HERE, SET.autobk) : ''}
+        <div class="bkf"><div class="ic2">.gtb</div><div><b>eligo-backup-${new Date().getDate()}-${MON[new Date().getMonth()].slice(0, 3).toLowerCase()}.gtb</b><span>${ST.liked.length} liked · ${ST.pls.length} playlist${ST.pls.length === 1 ? '' : 's'} · ${ST.log.length.toLocaleString('en-US')} plays</span></div></div>
+        ${window.GTNative && GTNative.saveText ? swt('autobk', 'Back up every week', SET.lastbk ? 'To Downloads/Eligo. Last one ' + new Date(SET.lastbk).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'To Downloads/Eligo on ' + HERE, SET.autobk) : ''}
         <div class="btns"><button class="pill g press" data-a="restore">Restore</button><button class="pill press" data-a="backup">Back up now</button></div>
         <input type="file" id="rsf" accept=".gtb,.json,application/json" hidden></div>
       ${rstHTML('look')}`;
@@ -3402,7 +3402,7 @@
   }
   function backup(auto?) {
     const data = JSON.stringify({ app: 'genretube-music', v: 1, at: Date.now(), st: JSON.parse(localStorage.getItem(K) || '{}'), set: SET, catart: CART });
-    const name = `genretube-backup-${dayKey()}.gtb`;
+    const name = `eligo-backup-${dayKey()}.gtb`;
     try {
       if (window.GTNative && GTNative.saveText) {
         const r = GTNative.saveText(name, data);
@@ -3417,8 +3417,8 @@
   function restore(file) {
     const r = new FileReader();
     r.onload = () => {
-      let d; try { d = JSON.parse(r.result as string); } catch (e) { toast('That file is not a genretube backup'); return; }
-      if (!d || d.app !== 'genretube-music' || !d.st) { toast('That file is not a genretube backup'); return; }
+      let d; try { d = JSON.parse(r.result as string); } catch (e) { toast('That file is not an Eligo backup'); return; }
+      if (!d || d.app !== 'genretube-music' || !d.st) { toast('That file is not an Eligo backup'); return; }
       RSTORE = d;
       askSheet('Restore this backup?', `From ${new Date(d.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. It replaces your library, playlists, stats and settings on ${HERE}.`, 'Restore', 'data-a="restoreok"');
     };
@@ -4389,7 +4389,7 @@
   let wasWide = wide();
   addEventListener('resize', () => { if (wide() !== wasWide) { wasWide = wide(); render({ wide: true }); if (isNP()) renderNP(); } });
 
-  /* ================= Video: the rest of genretube, with the song still playing ================= */
+  /* ================= Video: the rest of Eligo, with the song still playing ================= */
   // The app opens in a frame over Music, and the music bar stays on top. A video you open takes over the whole screen
   // (Watch), which ends the song; the frame pages already hand videos to parent.openVideo (shell.js, home-bridge.js).
   let VF = null, VMODE = false, vfDepth = 0, vfBack = false;
@@ -4397,7 +4397,7 @@
   // the switch doesn't wait for it; until it has drawn, the hidden frame stays quiet (no status bar colour, no sound)
   function vfMake() {
     if (VF || window.GT_DESK) return;
-    VF = document.createElement('iframe'); VF.id = 'vframe'; VF.title = 'genretube'; vfDepth = 0;
+    VF = document.createElement('iframe'); VF.id = 'vframe'; VF.title = 'Eligo'; vfDepth = 0;
     VF.addEventListener('load', vfLoad); VF.addEventListener('load', () => { VF.__ready = true; }, { once: true });
     VF.src = 'tabs.html#home.html'; document.body.appendChild(VF);   // Video's tabs, each kept open (vtabs.js)
   }

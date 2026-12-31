@@ -826,7 +826,7 @@ fn similar_channels(cid: &str) -> Value {
         for (k, c) in same.into_iter().take(12) {
             *score.entry(k.clone()).or_insert(0.0) += 1.5;
             name.entry(k.clone()).or_insert_with(|| util::ks(c, "name").to_string());
-            why.entry(k.clone()).or_insert_with(|| "same sub-genre in genretube".to_string());
+            why.entry(k.clone()).or_insert_with(|| "same sub-genre in Eligo".to_string());
         }
         let keys: Vec<String> = score.keys().cloned().collect();
         for k in keys {
@@ -834,7 +834,7 @@ fn similar_channels(cid: &str) -> Value {
             let og = util::ks(&o, "g").to_string();
             if !og.is_empty() && og != meg && why.get(&k).map(|w| w.as_str()) != Some("featured by the channel") {
                 *score.get_mut(&k).unwrap() *= 0.35;
-            } else if og == meg && why.get(&k).map(|w| w.as_str()) != Some("same sub-genre in genretube") {
+            } else if og == meg && why.get(&k).map(|w| w.as_str()) != Some("same sub-genre in Eligo") {
                 *score.get_mut(&k).unwrap() *= 1.3;
             }
         }
@@ -1728,7 +1728,7 @@ fn sparql(req: Request, q: &str) {
     );
     match util::client()
         .get(&u)
-        .header("User-Agent", "genretube/1.20 (https://github.com/Genretube/genretube)")
+        .header("User-Agent", "eligo/1.0 (https://github.com/zensMI/eligo)")
         .header("Accept", "application/sparql-results+json")
         .timeout(Duration::from_secs(60))
         .send()

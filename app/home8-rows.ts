@@ -1,5 +1,5 @@
 'use strict';
-/* genretube Home, phone: fewer rows, same things (the approved Home board, design-lab/home).
+/* Eligo Home, phone: fewer rows, same things (the approved Home board, design-lab/home).
    - From creators you follow, and each genre you made (Yours), become chips on the New row.
    - The hour's row (Good morning, Lunch break?, Dinner time?, Still up?) becomes the first chip in How long have you got?
    A row only moves when the row it moves into is on Home; otherwise it stays where it was, so nothing is lost.

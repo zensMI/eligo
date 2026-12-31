@@ -35,7 +35,7 @@
     bar.id = 'gtbar';
     bar.className = 'bar';
     bar.innerHTML = `<div class="in">
-    <a class="wm" href="home.html" aria-label="genretube home">${logo}<span>genretube</span></a>
+    <a class="wm" href="home.html" aria-label="Eligo home">${logo}<span>Eligo</span></a>
     <nav class="nav" aria-label="Main">${NAVT.map(([k, t]) => `<a href="${HREF[k]}" data-k="${k}">${t}</a>`).join('')}</nav>
     <form class="srch" role="search"><label>${I(ICON.search)}<span class="sr">Search</span><input type="search" placeholder="Search videos, creators, genres" autocomplete="off" enterkeyhint="search"></label><kbd>/</kbd></form>
     <a class="me" href="${HREF.you}" aria-label="You">${I(ICON.you)}</a>

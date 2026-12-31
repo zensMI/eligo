@@ -1,4 +1,4 @@
-/* genretube Music: more than songs (GitHub #46). Podcasts from YouTube Music; audiobooks from LibriVox (public-domain
+/* Eligo Music: more than songs (GitHub #46). Podcasts from YouTube Music; audiobooks from LibriVox (public-domain
    books read by volunteers, the files kept by archive.org); live radio from every country, found through radio-browser.info.
    All of it plays in music.js's own player, and none of it counts as music: no plays, no Replay, no mixes.
    Pages register with music.js through window.GTMusic. */

@@ -1,5 +1,5 @@
 'use strict';
-/* genretube app mock: core (state, components, Home, Genre, Watch, shell, router). The other pages live in pages.js.
+/* Eligo app mock: core (state, components, Home, Genre, Watch, shell, router). The other pages live in pages.js.
    Real build: videos, channels, counts and reasons come from the catalog (catalog-data.js, merged by real.js).
    Personal state (follows, history, progress, playlists) lives only in this browser. */
 
@@ -492,7 +492,7 @@ const NAV = [['home', 'Home', '#home'], ['feed', 'Feed', 'feed.html'], ['genres'
 const TABS = [['home', 'Home', '#home', 'home'], ['feed', 'Feed', 'feed.html', 'stream'], ['genres', 'Genres', '#genres', 'genres'], ['following', 'Following', '#following', 'feed']];
 function shell(act, tab, q) {
   return `<a class="skip" href="#main" data-skip>Skip to content</a><header class="bar" id="bar"><div class="in col">
-      <a class="wm" href="#home" aria-label="genretube home">${MARK}<span>genretube</span></a>
+      <a class="wm" href="#home" aria-label="Eligo home">${MARK}<span>Eligo</span></a>
       <nav class="nav" aria-label="Main">${NAV.map(([k, n, h]) => `<a href="${h}"${act === k ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
       <form class="srch" role="search" data-search><label>${I('search')}<span class="sr">Search</span><input type="search" placeholder="Search videos, creators, genres" id="q" value="${esc(q || '')}" autocomplete="off"></label><kbd>/</kbd></form>
       <a class="me" href="#you" aria-label="You"${act === 'you' ? ' aria-current="page"' : ''}>${I('you')}</a>
@@ -539,7 +539,7 @@ function route() {
   const main: any = document.getElementById('main');
   main.innerHTML = R[0](arg);
   const t = typeof R[3] === 'function' ? R[3](arg) : R[3];
-  document.title = (t || 'genretube') + ' · genretube';
+  document.title = (t || 'Eligo') + ' · Eligo';
   if (last.split('/')[0] !== r0 || last.split('/')[1] !== arg[0]) window.scrollTo(0, 0);
   last = h;
   if (r === 'watch') { requestAnimationFrame(paint); addEventListener('resize', paint); if (window.player && PS) player.open(PS.w); }

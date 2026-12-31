@@ -96,7 +96,7 @@ const ST: any = {t:0,playing:false,started:false,rate:1,hold:false,cc:false,ccSi
   notes:[],
   room:'',hid:new Set<any>(),hidCh:new Set<any>(),ended:false,shareAt:false,dlq:'1080',clikes:new Set<any>()};
 
-/* ---------- the library on this device (shared with every genretube page) ---------- */
+/* ---------- the library on this device (shared with every Eligo page) ---------- */
 // Settings: a quality for Wi-Fi and one for mobile data, read when each video opens (never changed mid-video)
 function onMobile(){try{if(window.GTNative&&GTNative.unmetered)return !GTNative.unmetered();}catch(e){}const c=navigator.connection;return !!(c&&c.type==='cellular');}
 // Settings > Double-tap to skip: 5, 10, 15 or 30 seconds (10 before there was a choice)
@@ -337,7 +337,7 @@ function panelBody(k){
     const start=`<div class="sft"><button class="btn" data-wtjoin>Join with a code</button><button class="btn w" data-wtstart>${I('people')}Start a room</button></div>`;
     if(WT.err)return `<div class="wtg"><p class="wtn">${esc(WT.err)}</p>${start}</div>`;
     if(ST.room){const on=WT.peer&&WT.peer.open,n=WT.conns.length;
-      return `<div class="wtg wt-room"><p class="wtl">${WT.host?'Room code':'Room'}</p><p class="wcode num">${[...ST.room].map(c=>`<span>${esc(c)}</span>`).join('')}</p>${on&&n?`<div class="wt-who"><span class="wt-dots" aria-hidden="true">${Array.from({length:Math.min(n+1,6)},(_,i)=>`<i style="--c:${['#ff6b5a','#5aa9ff','#c38bff','#3fcf8e','#ffb340','#ff5fa2'][i]}">${I('person')}</i>`).join('')}</span><p class="wtn"><b>${n+1} people watching</b><span class="wt-p">.</span> <span>Play, pause and seeking stay in step for everyone.</span></p></div>`:`<p class="wt-live${on&&WT.host?' is-open':''}"><i></i>${!on?'Connecting…':WT.host?'Room open':'Joining the room…'}</p>${on&&WT.host?'<p class="wtn">On their own device, friends open genretube, choose Watch together and type this code. Play, pause and seeking stay in step for everyone.</p>':''}`}<div class="sft"><button class="btn" data-wtleave>Leave</button>${WT.host?`<button class="btn w" data-copy="${esc(location.origin+'/watch.html?v='+W.id+'&room='+ST.room)}">${I('link')}Copy invite</button>`:''}</div></div>`;}
+      return `<div class="wtg wt-room"><p class="wtl">${WT.host?'Room code':'Room'}</p><p class="wcode num">${[...ST.room].map(c=>`<span>${esc(c)}</span>`).join('')}</p>${on&&n?`<div class="wt-who"><span class="wt-dots" aria-hidden="true">${Array.from({length:Math.min(n+1,6)},(_,i)=>`<i style="--c:${['#ff6b5a','#5aa9ff','#c38bff','#3fcf8e','#ffb340','#ff5fa2'][i]}">${I('person')}</i>`).join('')}</span><p class="wtn"><b>${n+1} people watching</b><span class="wt-p">.</span> <span>Play, pause and seeking stay in step for everyone.</span></p></div>`:`<p class="wt-live${on&&WT.host?' is-open':''}"><i></i>${!on?'Connecting…':WT.host?'Room open':'Joining the room…'}</p>${on&&WT.host?'<p class="wtn">On their own device, friends open Eligo, choose Watch together and type this code. Play, pause and seeking stay in step for everyone.</p>':''}`}<div class="sft"><button class="btn" data-wtleave>Leave</button>${WT.host?`<button class="btn w" data-copy="${esc(location.origin+'/watch.html?v='+W.id+'&room='+ST.room)}">${I('link')}Copy invite</button>`:''}</div></div>`;}
     return `<div class="wtg"><p class="wtn">Watch this with friends on their own devices. <span>Everyone’s video stays in step.</span></p>${start}</div>`;
   }
   return '';
@@ -498,7 +498,7 @@ function shareSheet(a){
 function dlSheet(a){
   $('#sheet').dataset.kind='dl';
   const L=[...(PDL?[['2160','4K','Sharpest, where the video has it. About 7 GB an hour'],['1440','1440p','About 3.5 GB an hour']]:[]),['1080','1080p','Best for a TV or laptop'],['720','720p','Good on a phone, half the space'],['480','480p','Smallest video'],['audio','Audio only','For listening, with the transcript']];
-  openSheet(`<div class="shd"><div class="t"><h3>Download</h3><p>${PDL?'Saved in genretube on this phone, with captions and chapters. Plays with no connection.':'Saved on the computer that runs genretube, with captions and chapters.'}</p></div></div><div class="sg">${L.map(([k,l,s])=>`<button class="it" role="radio" aria-checked="${ST.dlq===k}" data-dlq="${k}"><span class="tx">${l}<small>${s}</small></span><span class="rd"></span></button>`).join('')}</div>
+  openSheet(`<div class="shd"><div class="t"><h3>Download</h3><p>${PDL?'Saved in Eligo on this phone, with captions and chapters. Plays with no connection.':'Saved on the computer that runs Eligo, with captions and chapters.'}</p></div></div><div class="sg">${L.map(([k,l,s])=>`<button class="it" role="radio" aria-checked="${ST.dlq===k}" data-dlq="${k}"><span class="tx">${l}<small>${s}</small></span><span class="rd"></span></button>`).join('')}</div>
   <div class="sft"><button class="btn" data-close>Cancel</button><button class="btn w" data-dlgo>Download</button></div>`,a);
 }
 function moreSheet(a){
@@ -727,7 +727,7 @@ function minimize(){
 // a page opened from the video (its channel, its genre, your notes) opens under the mini player and the video keeps
 // playing, as on YouTube. It used to load over the Watch page, which stayed in the history: Back later replayed it.
 function goBehind(p){if(!/^[\w-]+\.html([?#].*)?$/.test(p))return;preBehind();const f=$('#bf');let tabs=false;try{const w=f.contentWindow;tabs=!!(w&&w.gtTabsGo&&w.gtTabsGo(p));}catch(e){}/* Video's tab frames: the page opens in its tab there */if(!tabs&&f.getAttribute('src')!==p)f.src=p;if(sheetOn)closeSheet(true);if(!ST.mini){atWatch=false;minimize();}}
-// any other link of genretube's on this page (the header, a description link to a page of ours) does the same
+// any other link of Eligo's on this page (the header, a description link to a page of ours) does the same
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||e.defaultPrevented)return;let u;try{u=new URL(a.href,location.href);}catch(x){return;}if(u.origin!==location.origin)return;const f=u.pathname.split('/').pop();if(!/\.html$/.test(f)||f==='watch.html')return;e.preventDefault();e.stopPropagation();goBehind(f+u.search+u.hash);},true);
 function preBehind(){const b=$('#behind');if(b.dataset.ok)return;b.dataset.ok=1;const f=$('#bf');f.addEventListener('load',()=>{BF.loads++;},{});f.src=backTo();}
 const BF: any = {loads:0,closedLen:0};

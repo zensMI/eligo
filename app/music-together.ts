@@ -1,4 +1,4 @@
-/* genretube Music: Together. Charts for any country, playlists brought over from Spotify, your YouTube Music library
+/* Eligo Music: Together. Charts for any country, playlists brought over from Spotify, your YouTube Music library
    kept in step both ways, and Listen together (a room on ntfy.sh, sealed end to end with a key made from the room code,
    so the relay only ever carries ciphertext). Pages register with music.js through window.GTMusic. */
 'use strict';
@@ -223,7 +223,7 @@
   function paintSync() {
     const box = $('#tgys'); if (!box) return;
     const nl = M.ST.liked.length, linked = M.ST.pls.filter(p => p.yid).length;
-    box.innerHTML = signed === false ? `<div class="fx tg-ysin"><h4>Sign in to YouTube first</h4><p class="s">Use the account your YouTube Music library is on. genretube keeps the sign-in on this phone and only sends it to YouTube.</p><button class="pill press" data-tg="signin" style="margin-top:16px;width:100%;justify-content:center;height:46px">Sign in to YouTube</button></div>` : `
+    box.innerHTML = signed === false ? `<div class="fx tg-ysin"><h4>Sign in to YouTube first</h4><p class="s">Use the account your YouTube Music library is on. Eligo keeps the sign-in on this phone and only sends it to YouTube.</p><button class="pill press" data-tg="signin" style="margin-top:16px;width:100%;justify-content:center;height:46px">Sign in to YouTube</button></div>` : `
       <div class="fx"><div class="tg-sync${ysBusy ? ' on' : ''}"><img src="icons/icon-192.png" alt=""><svg viewBox="0 0 80 30"><path d="M4 10h70l-8-7M76 20H6l8 7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/></svg><div class="yt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg></div></div>
         <div class="tog"><div><b>Liked songs</b><span>${nl.toLocaleString('en-US')}${YS.at && M.SET.ysL !== false ? ' · synced ' + ago(YS.at) : ' · both directions'}</span></div><button class="sw2${M.SET.ysL !== false ? ' on' : ''}" data-tg="ys" data-v="ysL" role="switch" aria-label="Liked songs"></button></div>
         <div class="tog"><div><b>Playlists</b><span>${YS.pls.length ? YS.pls.length + ' on YouTube Music · ' + linked + ' linked' : 'Both directions'}</span></div><button class="sw2${M.SET.ysP !== false ? ' on' : ''}" data-tg="ys" data-v="ysP" role="switch" aria-label="Playlists"></button></div>
@@ -808,7 +808,7 @@
     }
     else if (k === 'host') { let c = 'GT-'; const r = crypto.getRandomValues(new Uint8Array(6)); r.forEach(x => { c += CODEA[x % CODEA.length]; }); join(c, true); }
     else if (k === 'leave') { leave(); toast('You left the room'); }
-    else if (k === 'share') { const t = `Listen with me on genretube Music. Room code: ${R.code}`; try { if (window.GTNative && GTNative.share) GTNative.share(t); else if (navigator.share) navigator.share({ text: t }); else { navigator.clipboard.writeText(R.code); toast('Code copied'); } } catch (er) { /* none */ } }
+    else if (k === 'share') { const t = `Listen with me on Eligo Music. Room code: ${R.code}`; try { if (window.GTNative && GTNative.share) GTNative.share(t); else if (navigator.share) navigator.share({ text: t }); else { navigator.clipboard.writeText(R.code); toast('Code copied'); } } catch (er) { /* none */ } }
     else if (k === 'radd') { const x = ADD[+b.dataset.i]; if (!x || !R) return; roomAdd(x); b.textContent = 'Added'; b.disabled = true; }
     else if (k === 'offadd') { const tr = OFFER; OFFER = null; M.closeSheet(); if (tr) roomAdd(tr, b.dataset.nx === '1'); }
     else if (k === 'kick') kickSheet(b.dataset.id);

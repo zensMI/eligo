@@ -1,5 +1,5 @@
 'use strict';
-/* genretube playback engine, lifted unchanged from player.js (lines 53-282).
+/* Eligo playback engine, lifted unchanged from player.js (lines 53-282).
    YouTube serves high quality as separate picture and sound files. The SOUND is the clock; the picture follows it.
    P holds the live settings the engine reads (the Watch page writes them). */
 const GTEngine = (() => {

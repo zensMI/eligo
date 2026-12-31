@@ -1,5 +1,5 @@
 'use strict';
-/* genretube Watch, phone: small looks-only helpers for the approved Read board (design-lab/read). Phone width only.
+/* Eligo Watch, phone: small looks-only helpers for the approved Read board (design-lab/read). Phone width only.
    - Read in detail: the glass top bar tucks away while you read down and comes back when you scroll up (.is-up).
    - A logo or diagram that is not an .svg file (a white or see-through picture) is shown whole on white: the article
      head gets .is-flat (tile beside the title) and a cover gets .is-diag, the same classes the app gives .svg pictures.

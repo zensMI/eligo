@@ -1,5 +1,5 @@
 'use strict';
-/* genretube Music: Get started (24 Dec). The first time Music opens with nothing played or followed, it asks which genres
+/* Eligo Music: Get started (24 Dec). The first time Music opens with nothing played or followed, it asks which genres
    and artists you're into, like Video's welcome. Both steps can be skipped. Picks go into the same lists Music's own
    Follow buttons fill (ST.genres, ST.artists), which Listen Now already builds from; nothing else in Music changes.
    Open again any time at music.html#start (Listen Now shows a link while it is still empty). */

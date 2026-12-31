@@ -1,4 +1,4 @@
-/* genretube Music: "Never play this artist" and "Keep AI-made music out".
+/* Eligo Music: "Never play this artist" and "Keep AI-made music out".
    Never play: the ··· menu puts an artist in ST.never (music.js); rested() then keeps them out of every mix, radio,
    queue fill and suggestion, for good. AI-made: android/gt-music.js keeps out acts on the public list (music-ai.js),
    acts whose own page says so, and songs that say so (SET.aiart). "Not AI, play it" puts the artist in SET.aiok and

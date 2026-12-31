@@ -56,7 +56,7 @@ const _lib = libraryPage;
 libraryPage = function () {
     const n = Object.values(S.p.notes || {}).reduce((k, l) => k + l.length, 0);
     let h = _lib();
-    h = h.replace(/<section class="sec">(?:(?!<section)[^])*?Downloads(?:(?!<section)[^])*?<\/section>/, `<section class="sec">${sh('Downloads', { sub: 'Saved to your Downloads/genretube folder' })}<div class="row" id="dlrow"><div class="empty">Checking…</div></div></section>`);
+    h = h.replace(/<section class="sec">(?:(?!<section)[^])*?Downloads(?:(?!<section)[^])*?<\/section>/, `<section class="sec">${sh('Downloads', { sub: 'Saved to your Downloads/Eligo folder' })}<div class="row" id="dlrow"><div class="empty">Checking…</div></div></section>`);
     if (n)
         h = h.replace('<div class="col">', `<div class="col"><section class="sec">${sh('Notes', { href: '#notes', sub: `${n} note${n === 1 ? '' : 's'} at moments in videos` })}</section>`);
     setTimeout(loadDownloads, 0);
@@ -73,5 +73,5 @@ function loadDownloads() {
             const v = vid(d.id) || extVideo({ id: d.id, t: d.title, ch: '', dur: 0 });
             return card(v, { noGenre: true, extra: d.state === 'done' ? ` · ${d.h}p` : d.state === 'failed' ? ' · failed' : ` · ${d.pct}%` });
         }).join('') : '<div class="empty">Nothing downloaded yet. Use Download under a video.</div>';
-    }).catch(() => { row.innerHTML = '<div class="empty">The genretube server is not running.</div>'; });
+    }).catch(() => { row.innerHTML = '<div class="empty">The Eligo server is not running.</div>'; });
 }

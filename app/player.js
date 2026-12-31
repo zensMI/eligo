@@ -1,5 +1,5 @@
 'use strict';
-/* genretube player v3. Streams come from server.py (yt-dlp on this computer): no ads, no YouTube player.
+/* Eligo player v3. Streams come from server.py (yt-dlp on this computer): no ads, no YouTube player.
    YouTube serves high quality as separate picture and sound files. The SOUND is the clock: it keeps playing in a
    background tab, in the mini player and in picture-in-picture; the picture follows it and catches up when you look.
    One Engine per open video. It survives page changes (that is the mini player) and is destroyed exactly once.
@@ -818,7 +818,7 @@ window.player = (() => {
         }
         else if (panel === 'together') {
             const n = WT.conns.length;
-            box.innerHTML = head('Watch together') + (WT.peer ? `<div class="wtbox">${WT.code ? `<p>Room code</p><b class="wtcode num">${WT.code}</b><p class="wpe">Your friend opens genretube, goes to Watch together and types this code. Play, pause, seeking and the video you open stay in sync.</p>` : ''}
+            box.innerHTML = head('Watch together') + (WT.peer ? `<div class="wtbox">${WT.code ? `<p>Room code</p><b class="wtcode num">${WT.code}</b><p class="wpe">Your friend opens Eligo, goes to Watch together and types this code. Play, pause, seeking and the video you open stay in sync.</p>` : ''}
           <p class="wtst">${WT.err ? esc(WT.err) : n ? `${n + 1} people watching` : WT.code ? 'Waiting for someone to join…' : 'Connecting…'}</p><button class="btn g" data-wt="leave">Leave</button></div>`
                 : `<div class="wtbox"><button class="btn w" data-wt="host">Start a room</button><form class="nform" data-wtjoin><input type="text" id="wtcode" placeholder="Or type a friend's code" aria-label="Room code" maxlength="8" autocapitalize="characters"><button class="btn g sm" type="submit">Join</button></form>
           <p class="wpe">No account. Each of you streams the video on your own computer; only play, pause and position travel between you (through PeerJS's free relay to connect, then directly).</p></div>`);
@@ -955,7 +955,7 @@ window.player = (() => {
         if (/bot|sign in/i.test(t))
             return 'YouTube asked this computer to prove it is not a bot. Try again later.';
         if (/Failed to fetch|NetworkError|network/i.test(t))
-            return 'The genretube server is not running. Start it with <code>python server.py</code>.';
+            return 'The Eligo server is not running. Open the app again.';
         return esc(t.slice(0, 160));
     }
     function idle() {
@@ -1080,7 +1080,7 @@ window.player = (() => {
             return;
         const ms = navigator.mediaSession;
         try {
-            ms.metadata = new MediaMetadata({ title: E.w.t, artist: E.w.ch, album: 'genretube', artwork: [{ src: `https://i.ytimg.com/vi/${E.w.id}/hqdefault.jpg`, sizes: '480x360', type: 'image/jpeg' }] });
+            ms.metadata = new MediaMetadata({ title: E.w.t, artist: E.w.ch, album: 'Eligo', artwork: [{ src: `https://i.ytimg.com/vi/${E.w.id}/hqdefault.jpg`, sizes: '480x360', type: 'image/jpeg' }] });
         }
         catch (_) { /* old browser */ }
         const set = (a, f) => { try {
@@ -1553,7 +1553,7 @@ window.player = (() => {
         }
         const K = [['Playback', [['k / space', 'Play or pause'], ['j / l', 'Back / forward 10 s'], ['← / →', 'Back / forward 5 s'], [', / .', 'One frame (while paused)'], ['0 – 9', 'Jump to 0–90%'], ['Home / End', 'Start / end'], ['< / >', 'Slower / faster'], ['ctrl + ← / →', 'Previous / next chapter'], ['shift + n', 'Next video'], ['shift + p', 'Previous video']]],
             ['Sound and view', [['↑ / ↓', 'Volume up / down'], ['m', 'Mute'], ['f', 'Full screen'], ['t', 'Theater mode'], ['i', 'Mini player'], ['c', 'Captions on or off'], ['+ / −', 'Caption size'], ['b', 'Caption background']]],
-            ['genretube extras', [['n', 'Add a note here'], ['[ / ]', 'Set A / set B for repeat'], ['\\', 'Turn A–B repeat off'], ['/', 'Search'], ['?', 'This list']]]];
+            ['Eligo extras', [['n', 'Add a note here'], ['[ / ]', 'Set A / set B for repeat'], ['\\', 'Turn A–B repeat off'], ['/', 'Search'], ['?', 'This list']]]];
         const d = document.createElement('div');
         d.className = 'kbd';
         d.id = 'kbd';

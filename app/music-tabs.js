@@ -1,5 +1,5 @@
 'use strict';
-/* genretube Music: the tab bar's liquid glass (phone). One glass bubble sits under the open tab and glides to the next
+/* Eligo Music: the tab bar's liquid glass (phone). One glass bubble sits under the open tab and glides to the next
    one, stretching on the way and settling with a small give. Drag along the bar and the bubble follows your finger;
    let go and the tab under it opens. Looks only: the tabs, their links and music.js's chrome() are unchanged. */
 (function () {
