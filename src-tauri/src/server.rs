@@ -1889,8 +1889,26 @@ fn api_get(req: Request, path: &str, qs: &HashMap<String, String>, remote: &str)
     if path == "/api/hls" {
         return hls(req, &q("u"));
     }
-    if path == "/api/media" {
+    if path == "/api/media" || path == "/api/stream" {
         return proxy(req, &q("u"));
+    }
+    if path == "/api/signedin" {
+        return respond_json(req, 200, &json!({"signedIn": false, "can": false}));
+    }
+    if path == "/api/signin" {
+        return respond_json(req, 200, &json!({"ok": false}));
+    }
+    if path == "/api/signout" {
+        return respond_json(req, 200, &json!({"ok": true}));
+    }
+    if path.starts_with("/api/m/") {
+        return match crate::music::route(path, qs) {
+            Ok(v) => respond_json(req, 200, &v),
+            Err(e) => {
+                let code = if e.contains("unknown") { 404 } else if e.contains("Sign in") { 400 } else { 502 };
+                respond_json(req, code, &json!({"error": clean_err(&e)}))
+            }
+        };
     }
     if path == "/api/downloads" {
         let list: Vec<Value> = st.downloads.lock().unwrap().values().cloned().collect();

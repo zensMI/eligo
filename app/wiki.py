@@ -6,7 +6,7 @@ drops reference marks, edit links, navigation boxes, maintenance notices and the
 import html, json, re, threading, time, urllib.parse, urllib.request
 from html.parser import HTMLParser
 
-UA = 'genretube/0.5 (personal reader; https://localhost) python-urllib'
+UA = 'eligo/0.5 (personal reader; https://localhost) python-urllib'
 _cache, _lock = {}, threading.Lock()
 DROP_SECTIONS = re.compile(r'^(references|notes|citations|sources|bibliography|external links|further reading|see also|'
                            r'footnotes|notes and references|works cited|explanatory notes|general and cited sources|primary sources)$', re.I)

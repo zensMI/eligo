@@ -403,9 +403,9 @@ function aboutPage() {
     <p class="lead">A personal YouTube for long-form videos. You follow genres and sub-genres, not just channels, and nothing gets in unless people recommended it more than once.</p>
     <h2>How videos get in</h2><p>A video is added when different people recommend it in at least three separate months, or when the community votes it in. Reaction videos, reuploads and AI voiceovers are left out. Anyone can report a video as slop; twelve votes decide.</p>
     <h2>How Home is ranked</h2><p>By the number of separate months people recommended a video, then by your genre mix. There is no watch-time target, no autoplay into the night unless you turn it on, and no Shorts.</p>
-    <h2>Playback</h2><p>Eligo fetches each video's own stream files from YouTube with yt-dlp, on your own computer, so there are no ads and no YouTube player. SponsorBlock segments are skipped as you set in <a href="#settings/skip">Settings</a>. If YouTube limits your computer for a while, the player says so and links to the video on YouTube.</p>
+    <h2>Playback</h2><p>Eligo reads each video's own stream files from YouTube directly, with its built-in Rust backend. There are no ads and no YouTube player. SponsorBlock segments are skipped as you set in <a href="#settings/skip">Settings</a>. If YouTube limits your computer for a while, the player says so and links to the video on YouTube.</p>
     <h2>Data and credits</h2><ul><li>HackerTube video list and summaries (ODC-By 1.0)</li><li>fmhy YouTube channel lists</li><li>Wikidata channel facts (CC0)</li><li>SponsorBlock segments and DeArrow titles (CC BY-NC-SA 4.0)</li><li>Thumbnails and videos belong to their creators and are shown from YouTube.</li></ul>
-    <p class="cnt">This is a design mock. Videos, channels, lengths and upload dates are real; reasons, counts and votes are written for the design.</p></article>` + foot();
+    <p class="cnt">Eligo is free software under the GNU GPL v3. It is a fork of Genretube, by the Genretube authors.</p></article>` + foot();
 }
 
 // ---------- welcome (first run) ----------

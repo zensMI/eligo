@@ -134,7 +134,6 @@
             return null;
         }
     }
-    const SITE = 'https://genretube.github.io/';
     // songs as they travel: [id, title, artist, seconds, artist id]; checked on the way in, since a tape can come from anyone
     const packTr = t => [t.id, String(t.t || '').slice(0, 120), String(lead(t).n || '').slice(0, 80), Math.round(t.d || 0), (lead(t).id || '').replace(/^UC/, '')];
     const unTr = a => Array.isArray(a) && ID.test(a[0]) ? { id: a[0], t: String(a[1] || '').slice(0, 120) || 'Untitled', a: a[2] ? [Object.assign({ n: String(a[2]).slice(0, 80) }, /^[\w-]{22}$/.test(a[4] || '') ? { id: 'UC' + a[4] } : {})] : [], d: +a[3] > 0 && +a[3] < 7200 ? +a[3] : 0, th: '', kind: 'song' } : null;
@@ -363,7 +362,7 @@
         d.sent = [{ code, t: t.t, to: t.to, at: Date.now() }].concat(d.sent.filter(x => x.code !== code)).slice(0, 20);
         S.save();
         if (how === 'link') {
-            share(`${t.t || 'A tape'} · a tape from ${myName()}\n${SITE}tape#${code}`);
+            share(`${t.t || 'A tape'} · a tape from ${myName()}\nCode: ${code}`);
             return;
         }
         // a short code: this phone waits in a sealed room and hands the tape to whoever comes in with the code
@@ -1401,7 +1400,7 @@
             b.innerHTML = I('check') + 'Kept';
         },
         bcode: () => blendCode(), bshow: () => blendCode(), benter: () => M.sheet(`<div class="sbx"><h3>Enter a code</h3><p class="k-shs">A GT- code from their screen, or the link they sent.</p>${nameField()}<form class="k-open" data-sbf="topen"><input class="inp" placeholder="GT-48K2Q7" autocomplete="off" spellcheck="false"><button class="k-go" type="submit">Open</button></form></div>`),
-        blink: async (b) => { takeName(); const code = await pack(myTaste()); share(`My taste code for an Eligo Blend\n${SITE}blend#${code}`); },
+        blink: async (b) => { takeName(); const code = await pack(myTaste()); share(`My Eligo Blend code: ${code}`); },
         broom: () => blendRoom(),
         bpick: b => { B().cur = +b.dataset.i; S.save(); M.render(); },
         bplay: () => { const el = $(`.sb8 [data-k="${($('.sb8') || {}).dataset.k}"][data-i="0"]`); if (el)

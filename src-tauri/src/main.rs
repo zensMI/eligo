@@ -5,6 +5,7 @@ mod fastplay;
 mod genre_model;
 mod genres;
 mod genres_data;
+mod music;
 mod server;
 mod slopmodel;
 mod slopscore;

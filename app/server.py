@@ -1,4 +1,4 @@
-"""genretube local server.
+"""eligo local server.
 
 Serves the app, and does the YouTube work on this computer with yt-dlp, so there are no ads and no
 middleman:
@@ -8,7 +8,7 @@ middleman:
   /api/comments/<id>    top comments, read-only
   /api/search?q=        YouTube search (videos and channels), each marked with its slop verdict
   /api/check?c=         live slop check of any channel (link, @handle or channel id)
-  /api/download/<id>    save a video to Downloads/genretube; /api/downloads lists progress
+  /api/download/<id>    save a video to Downloads/eligo; /api/downloads lists progress
 
     python server.py            # then open http://localhost:8765
     python server.py --lan      # also reachable from your phone on the same Wi-Fi
@@ -55,11 +55,11 @@ POOL = ThreadPoolExecutor(4)
 POOL2 = ThreadPoolExecutor(6)   # stream lookups, so a slow one never blocks the small jobs in POOL
 POOL3 = ThreadPoolExecutor(8)   # the quick link checks of a stream lookup: never queued behind background work
 POOL4 = ThreadPoolExecutor(2)   # yt-dlp's slower full lookup for likes and heatmap, after the video has started
-DL_DIR = Path.home() / 'Downloads' / 'genretube'
+DL_DIR = Path.home() / 'Downloads' / 'eligo'
 
 
 
-WD_UA = 'genretube/1.20 (https://github.com/Genretube/genretube)'
+WD_UA = 'eligo/1.20 (https://github.com/Eligo/eligo)'
 
 
 def sparql(q):
@@ -778,14 +778,14 @@ def similar_channels(cid):
         same = [k for k, c in CHANNELS.items() if k != cid and c.get('g') == me['g'] and c.get('s') == me.get('s') and c.get('verdict') == 'passed']
         same.sort(key=lambda k: -(CHANNELS[k].get('score') or 0))
         for k in same[:12]:
-            score[k] = score.get(k, 0) + 1.5; name.setdefault(k, CHANNELS[k].get('name')); why.setdefault(k, 'same sub-genre in genretube')
+            score[k] = score.get(k, 0) + 1.5; name.setdefault(k, CHANNELS[k].get('name')); why.setdefault(k, 'same sub-genre in eligo')
     # genre coherence: someone else's genre counts a third (unless the channel itself features it)
     if me.get('g'):
         for k in list(score):
             o = CHANNELS.get(k) or verdict_of(k) or {}
             if o.get('g') and o['g'] != me['g'] and why.get(k) != 'featured by the channel':
                 score[k] *= .35
-            elif o.get('g') == me['g'] and why.get(k) != 'same sub-genre in genretube':
+            elif o.get('g') == me['g'] and why.get(k) != 'same sub-genre in eligo':
                 score[k] *= 1.3
     ids = [k for k in sorted(score, key=lambda k: -score[k]) if k != cid][:36]
     checks = autocheck(ids)
@@ -1495,7 +1495,7 @@ def main():
     # (slop checks, the background lookup) must never make the video wait for a free one
     msrv = ThreadingHTTPServer(('0.0.0.0' if a.lan else '127.0.0.1', a.port + 1), H)
     threading.Thread(target=msrv.serve_forever, daemon=True).start()
-    print(f'genretube on http://localhost:{a.port}  (yt-dlp {yt_dlp.version.__version__}, {len(CHANNELS)} catalog channels)', flush=True)
+    print(f'eligo on http://localhost:{a.port}  (yt-dlp {yt_dlp.version.__version__}, {len(CHANNELS)} catalog channels)', flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
