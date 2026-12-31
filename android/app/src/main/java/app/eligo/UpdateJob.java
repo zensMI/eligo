@@ -1,4 +1,4 @@
-package app.genretube;
+package app.eligo;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -28,7 +28,7 @@ import java.net.URL;
 public class UpdateJob extends JobService {
     static final int ID = 7101;
     static final String CH = "upd";
-    static final String REL = "https://api.github.com/repos/Genretube/genretube/releases/latest";
+    static final String REL = "https://api.github.com/repos/zensMI/eligo/releases/latest";
     static final String EXTRA = "gt-upd";
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("gt.upd", MODE_PRIVATE); }
@@ -77,7 +77,7 @@ public class UpdateJob extends JobService {
         HttpURLConnection h = (HttpURLConnection) new URL(REL).openConnection();
         h.setConnectTimeout(15000); h.setReadTimeout(20000);
         h.setRequestProperty("Accept", "application/vnd.github+json");
-        h.setRequestProperty("User-Agent", "genretube");
+        h.setRequestProperty("User-Agent", "Eligo");
         if (h.getResponseCode() != 200) return;
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         try (InputStream in = h.getInputStream()) { byte[] b = new byte[8192]; int n; while ((n = in.read(b)) > 0) out.write(b, 0, n); }
@@ -103,7 +103,7 @@ public class UpdateJob extends JobService {
         PendingIntent pi = PendingIntent.getActivity(c, ID, it, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CH) : new Notification.Builder(c);
         b.setSmallIcon(android.R.drawable.stat_sys_download_done)
-                .setContentTitle("genretube " + v + " is ready")
+                .setContentTitle("Eligo " + v + " is ready")
                 .setContentText("Tap to update.")
                 .setContentIntent(pi)
                 .setAutoCancel(true);

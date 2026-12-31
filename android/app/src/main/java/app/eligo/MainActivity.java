@@ -1,4 +1,4 @@
-package app.genretube;
+package app.eligo;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -43,7 +43,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * genretube on the phone, with no computer: the app's pages ship inside the APK, and every
+ * Eligo on the phone, with no computer: the app's pages ship inside the APK, and every
  * YouTube lookup (streams, search, channels, comments, captions) is made from the phone itself
  * through the small HTTP bridge below. gt-native.js answers the pages' /api/ calls with it.
  */
@@ -158,7 +158,7 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        s.setUserAgentString(s.getUserAgentString() + " genretube-android/1.0");
+        s.setUserAgentString(s.getUserAgentString() + " eligo-android/1.0");
         // the pages were drawn at about 85% of YouTube's sizes; each page gets a slightly narrower layout width that
         // Android scales up to the screen, so text, buttons and touch targets all match YouTube (Settings > Appearance)
         uiScale = getSharedPreferences("gt_ui", MODE_PRIVATE).getFloat("scale", 1.06f);
@@ -422,10 +422,10 @@ public class MainActivity extends Activity {
     }
 
     // ---------- buttons in the picture-in-picture window: back 10 s, play or pause, forward 10 s ----------
-    static final String PIP_ACT = "app.genretube.PIP";
+    static final String PIP_ACT = "app.eligo.PIP";
     // a signature permission only this app holds: before Android 13 a receiver registered in code is exported,
     // so without it any installed app could broadcast to these receivers
-    static final String INTERNAL_PERM = "app.genretube.permission.INTERNAL";
+    static final String INTERNAL_PERM = "app.eligo.permission.INTERNAL";
     boolean pipRecv;
 
     final java.util.List<android.content.BroadcastReceiver> receivers = new java.util.ArrayList<>();
@@ -497,7 +497,7 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     void initSession() {
         try {
-            msess = new android.media.session.MediaSession(this, "genretube");
+            msess = new android.media.session.MediaSession(this, "Eligo");
             msess.setFlags(android.media.session.MediaSession.FLAG_HANDLES_MEDIA_BUTTONS | android.media.session.MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
             msess.setCallback(new android.media.session.MediaSession.Callback() {
                 @Override public void onPlay() { mediaJs("play"); }
@@ -959,7 +959,7 @@ public class MainActivity extends Activity {
             c = (HttpURLConnection) new URL(url).openConnection();
             c.setInstanceFollowRedirects(false);
             c.setConnectTimeout(12000); c.setReadTimeout(30000);
-            c.setRequestProperty("User-Agent", "genretube");
+            c.setRequestProperty("User-Agent", "Eligo");
             c.setRequestProperty("Icy-MetaData", "0");
             if (rg != null) c.setRequestProperty("Range", rg);
             int code = c.getResponseCode();
@@ -1110,7 +1110,7 @@ public class MainActivity extends Activity {
     }
 
     // ---------- updates: download a newer APK from the releases repo and hand it to Android's installer ----------
-    static final String UPD_ACT = "app.genretube.UPDATE";
+    static final String UPD_ACT = "app.eligo.UPDATE";
     boolean updRecv;
 
     void updJs(String what, String arg) {
@@ -1118,8 +1118,8 @@ public class MainActivity extends Activity {
         runOnUiThread(() -> wv.evaluateJavascript(js, null));
     }
 
-    // a release asset of the genretube-releases repo, parsed (a prefix check would let ".../../elsewhere" through)
-    static final Pattern RELEASE_PATH = Pattern.compile("^/Genretube/genretube/releases/download/[\\w.\\-]+/[\\w.\\-]+\\.apk$");
+    // a release asset of the Eligo-releases repo, parsed (a prefix check would let ".../../elsewhere" through)
+    static final Pattern RELEASE_PATH = Pattern.compile("^/zensMI/eligo/releases/download/[\\w.\\-]+/[\\w.\\-]+\\.apk$");
 
     static boolean validReleaseUrl(String url) {
         if (url == null) return false;
@@ -1144,24 +1144,24 @@ public class MainActivity extends Activity {
         } catch (Exception e) { return false; }
     }
 
-    // the downloaded APK must be genretube, signed with the same key as this copy (Android would refuse it anyway;
+    // the downloaded APK must be Eligo, signed with the same key as this copy (Android would refuse it anyway;
     // this gives a clear message instead of a failed install). Returns null when it is fine.
     String checkUpdateApk(File apk) {
         android.content.pm.PackageManager pm = getPackageManager();
         if (android.os.Build.VERSION.SDK_INT < 28) {
             android.content.pm.PackageInfo a = pm.getPackageArchiveInfo(apk.getPath(), 0);
-            return a == null || !getPackageName().equals(a.packageName) ? "the download is not a genretube app" : null;
+            return a == null || !getPackageName().equals(a.packageName) ? "the download is not a Eligo app" : null;
         }
         try {
             int fl = android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES;
             android.content.pm.PackageInfo a = pm.getPackageArchiveInfo(apk.getPath(), fl);
-            if (a == null || !getPackageName().equals(a.packageName)) return "the download is not a genretube app";
+            if (a == null || !getPackageName().equals(a.packageName)) return "the download is not a Eligo app";
             if (a.signingInfo == null) return null;            // could not read it here: the installer still checks
             android.content.pm.PackageInfo me = pm.getPackageInfo(getPackageName(), fl);
             // same key, or a rotated key whose history contains ours (apksigner rotate)
             java.util.List<android.content.pm.Signature> mine = certs(me.signingInfo), theirs = certs(a.signingInfo);
             for (android.content.pm.Signature s : theirs) if (mine.contains(s)) return null;
-            return "this update is signed with a different key, so Android can't install it over this copy. Export your library (Settings), uninstall genretube, then install the new version from GitHub";
+            return "this update is signed with a different key, so Android can't install it over this copy. Export your library (Settings), uninstall Eligo, then install the new version from GitHub";
         } catch (Exception e) {
             return null;
         }
@@ -1175,7 +1175,7 @@ public class MainActivity extends Activity {
     }
 
     void installFrom(String url) {
-        if (!validReleaseUrl(url)) { updJs("err", "not a genretube release"); return; }
+        if (!validReleaseUrl(url)) { updJs("err", "not a Eligo release"); return; }
         if (android.os.Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
             updJs("perm", null);
             runOnUiThread(() -> startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))));
@@ -1209,7 +1209,7 @@ public class MainActivity extends Activity {
                 c.setConnectTimeout(15000);
                 c.setReadTimeout(30000);
                 c.setInstanceFollowRedirects(false);
-                c.setRequestProperty("User-Agent", "genretube-android");
+                c.setRequestProperty("User-Agent", "eligo-android");
                 int code = c.getResponseCode();
                 if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
                     String loc = c.getHeaderField("Location");
@@ -1252,7 +1252,7 @@ public class MainActivity extends Activity {
             sid = pi.createSession(p);
             try (android.content.pm.PackageInstaller.Session s = pi.openSession(sid)) {
                 try (InputStream in = new BufferedInputStream(new FileInputStream(tmp), 1 << 18);
-                     OutputStream out = s.openWrite("genretube.apk", 0, sz > 0 ? sz : -1)) {
+                     OutputStream out = s.openWrite("eligo.apk", 0, sz > 0 ? sz : -1)) {
                     byte[] buf = new byte[1 << 18];
                     int n;
                     while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
@@ -1339,7 +1339,7 @@ public class MainActivity extends Activity {
         public boolean copy(String text) {
             try {
                 ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-                cm.setPrimaryClip(ClipData.newPlainText("genretube", text == null ? "" : text));
+                cm.setPrimaryClip(ClipData.newPlainText("Eligo", text == null ? "" : text));
                 return true;
             } catch (Exception e) { return false; }
         }
@@ -1539,7 +1539,7 @@ public class MainActivity extends Activity {
         public void pip() { runOnUiThread(MainActivity.this::enterPip); }
 
         // Settings > Export: a WebView cannot save a blob: link, so the page hands the text here. It goes into
-        // Downloads/genretube (Android 10+, no permission needed) or the app's own Downloads folder (older phones).
+        // Downloads/eligo (Android 10+, no permission needed) or the app's own Downloads folder (older phones).
         // Returns where it went, or "" when it failed.
         @JavascriptInterface
         public String saveText(String name, String text) {
@@ -1550,11 +1550,11 @@ public class MainActivity extends Activity {
                     android.content.ContentValues v = new android.content.ContentValues();
                     v.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name);
                     v.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                    v.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS + "/genretube");
+                    v.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS + "/Eligo");
                     Uri u = getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
                     if (u == null) return "";
                     try (java.io.OutputStream o = getContentResolver().openOutputStream(u)) { if (o == null) return ""; o.write(b); }
-                    return "Downloads/genretube/" + name;
+                    return "Downloads/eligo/" + name;
                 }
                 File dir = getExternalFilesDir(android.os.Environment.DIRECTORY_DOWNLOADS);
                 if (dir == null) return "";
@@ -1568,7 +1568,7 @@ public class MainActivity extends Activity {
         }
 
         // "Open in YouTube" when a video will not play here: only a YouTube watch link, opened outside the app
-        // (inside, shouldOverrideUrlLoading would bring it straight back to genretube)
+        // (inside, shouldOverrideUrlLoading would bring it straight back to Eligo)
         @JavascriptInterface
         public void openExternal(String url) {
             if (url == null || !url.matches("^https://www\\.youtube\\.com/watch\\?v=[\\w-]{11}(&t=\\d+s)?$")) return;
@@ -1582,7 +1582,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean signedIn() { return SignInActivity.signedIn(); }
 
-        // signing out forgets every cookie the sign-in left (genretube keeps nothing of its own in cookies)
+        // signing out forgets every cookie the sign-in left (Eligo keeps nothing of its own in cookies)
         @JavascriptInterface
         public void signOut() { CookieManager cm = CookieManager.getInstance(); cm.removeAllCookies(ok -> cm.flush()); }
 

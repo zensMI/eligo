@@ -1,4 +1,4 @@
-package app.genretube;
+package app.eligo;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -17,7 +17,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* Optional sign-in to YouTube, on Google's own page. genretube never sees the password: Google's page takes it,
+/* Optional sign-in to YouTube, on Google's own page. Eligo never sees the password: Google's page takes it,
    and the session cookies it sets stay in this phone's cookie store. The app uses them only to read your YouTube
    home feed (MainActivity.ytAuth adds them to that one request); the pages' scripts never get them. */
 public class SignInActivity extends Activity {

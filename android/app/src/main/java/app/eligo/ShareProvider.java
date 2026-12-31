@@ -1,4 +1,4 @@
-package app.genretube;
+package app.eligo;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
@@ -13,11 +13,11 @@ import java.io.FileNotFoundException;
 
 /**
  * Hands a picture the app made (a lyric card, a Replay story) to the app picked in the share sheet, read-only, through
- * content://app.genretube.share/<name>. Only files in cache/share are served, and only to apps given the link by
+ * content://app.eligo.share/<name>. Only files in cache/share are served, and only to apps given the link by
  * the share Intent (not exported; grantUriPermissions). It does what androidx's FileProvider does, without the library.
  */
 public class ShareProvider extends ContentProvider {
-    static final String AUTH = "app.genretube.share";
+    static final String AUTH = "app.eligo.share";
 
     static File dir(android.content.Context c) { File d = new File(c.getCacheDir(), "share"); if (!d.exists()) d.mkdirs(); return d; }
     static Uri uri(String name) { return Uri.parse("content://" + AUTH + "/" + Uri.encode(name)); }

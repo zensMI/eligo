@@ -14,16 +14,16 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- downloads carry on with the app in the background, with their progress in a notification (DlService) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-    <!-- only genretube itself may send the broadcasts its picture-in-picture buttons and updater listen for -->
-    <permission android:name="app.genretube.permission.INTERNAL" android:protectionLevel="signature" />
-    <uses-permission android:name="app.genretube.permission.INTERNAL" />
+    <!-- only Eligo itself may send the broadcasts its picture-in-picture buttons and updater listen for -->
+    <permission android:name="app.eligo.permission.INTERNAL" android:protectionLevel="signature" />
+    <uses-permission android:name="app.eligo.permission.INTERNAL" />
     <application
-        android:label="genretube"
+        android:label="Eligo"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:hardwareAccelerated="true"
         android:usesCleartextTraffic="false"
-        android:theme="@style/Theme.Gt">
+        android:theme="@style/Theme.Eligo">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -84,9 +84,9 @@
             android:exported="false"
             android:showWhenLocked="true"
             android:excludeFromRecents="true"
-            android:taskAffinity="app.genretube.lock"
+            android:taskAffinity="app.eligo.lock"
             android:launchMode="singleInstance"
-            android:theme="@style/Theme.GtLock"
+            android:theme="@style/Theme.EligoLock"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode" />
         <service
             android:name=".PlaybackService"
@@ -102,7 +102,7 @@
             android:exported="false"
             android:foregroundServiceType="dataSync" />
         <!-- pictures shared from the app (lyric cards, Replay stories): ShareProvider, readable only by the app they're shared to -->
-        <provider android:name=".ShareProvider" android:authorities="app.genretube.share"
+        <provider android:name=".ShareProvider" android:authorities="app.eligo.share"
             android:exported="false" android:grantUriPermissions="true" />
         <!-- home-screen widgets for Music (Widgets.java); their buttons go to Widgets$Act, which only this app can reach -->
         <receiver android:name=".Widgets$Np" android:label="@string/wg_np" android:exported="true">

@@ -1,4 +1,4 @@
-package app.genretube;
+package app.eligo;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -224,7 +224,7 @@ final class WgDraw {
         float k = W / 330f; o.k = k;
         int[] P = Widgets.pal();
         boolean none = Widgets.id.isEmpty(), on = Widgets.playing && !none;
-        String ti = none ? "Nothing playing" : Widgets.t, ar = none ? "genretube Music" : Widgets.a;
+        String ti = none ? "Nothing playing" : Widgets.t, ar = none ? "Eligo Music" : Widgets.a;
         Bitmap b = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888); o.bg = b;
         Canvas cv = new Canvas(b);
         RectF all = new RectF(0, 0, W, H);
@@ -494,7 +494,7 @@ final class WgDraw {
         float Wd = W / d, Hd = H / d;
         int[] P = Widgets.pal();
         boolean none = Widgets.id.isEmpty(), on = Widgets.playing && !none;
-        String ti = none ? "Nothing playing" : Widgets.t, ar = none ? "genretube Music" : Widgets.a;
+        String ti = none ? "Nothing playing" : Widgets.t, ar = none ? "Eligo Music" : Widgets.a;
         Bitmap b = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888); o.bg = b;
         Canvas cv = new Canvas(b);
         RectF all = new RectF(0, 0, W, H);
@@ -573,7 +573,7 @@ final class WgDraw {
         float Hd = H / k;
         int[] P = Widgets.pal();
         boolean none = Widgets.id.isEmpty();
-        String ti = none ? "Nothing playing" : Widgets.t, ar = none ? "genretube Music" : Widgets.a;
+        String ti = none ? "Nothing playing" : Widgets.t, ar = none ? "Eligo Music" : Widgets.a;
         Bitmap b = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888); o.bg = b;
         Canvas cv = new Canvas(b);
         RectF all = new RectF(0, 0, W, H);

@@ -3,9 +3,9 @@ import java.util.Properties
 plugins { id("com.android.application") }
 
 // Release signing: android/keystore.properties (never committed) names the release keystore:
-//   storeFile=../genretube-release.jks
+//   storeFile=../eligo-release.jks
 //   storePassword=...
-//   keyAlias=genretube
+//   keyAlias=eligo
 //   keyPassword=...
 // Without it the build falls back to the debug key, which is fine for local testing but must never ship:
 // anyone holding a debug key could sign an "update" that installs over users' copies.
@@ -16,10 +16,10 @@ val ks = Properties().apply {
 val hasReleaseKey = ks.getProperty("storeFile") != null
 
 android {
-    namespace = "app.genretube"
+    namespace = "app.eligo"
     compileSdk = 35
     defaultConfig {
-        applicationId = "app.genretube"
+        applicationId = "app.eligo"
         minSdk = 24
         targetSdk = 35
         versionCode = 65
@@ -52,4 +52,4 @@ dependencies {
     implementation("com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1")
 }
 
-if (!hasReleaseKey) logger.warn("genretube: no android/keystore.properties, so this release APK is signed with the DEBUG key. Do not publish it.")
+if (!hasReleaseKey) logger.warn("Eligo: no android/keystore.properties, so this release APK is signed with the DEBUG key. Do not publish it.")

@@ -1,4 +1,4 @@
-package app.genretube;
+package app.eligo;
 
 import android.app.ActivityOptions;
 import android.app.KeyguardManager;
@@ -156,7 +156,7 @@ final class LockPlayer {
             } else pi = PendingIntent.getActivity(c, ID, i, fl);
             String t = PlaybackService.title;
             b.setSmallIcon(android.R.drawable.ic_media_play)
-                .setContentTitle(t == null || t.isEmpty() ? "genretube" : t)
+                .setContentTitle(t == null || t.isEmpty() ? "Eligo" : t)
                 .setContentText(PlaybackService.artist == null ? "" : PlaybackService.artist)
                 .setCategory(Notification.CATEGORY_TRANSPORT)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)

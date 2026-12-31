@@ -1,4 +1,4 @@
-package app.genretube;
+package app.eligo;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;

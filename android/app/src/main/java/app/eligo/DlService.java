@@ -1,4 +1,4 @@
-package app.genretube;
+package app.eligo;
 
 import android.app.Notification;
 import android.app.NotificationChannel;

@@ -1,4 +1,4 @@
-package app.genretube;
+package app.eligo;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
@@ -66,7 +66,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * genretube Music on the home screen, drawn with RemoteViews. Four widgets, every colour taken from the cover:
+ * Eligo Music on the home screen, drawn with RemoteViews. Four widgets, every colour taken from the cover:
  * Lyrics (frosted, word by word), Full size (frosted, everything), Small square (the cover edge to edge) and Small wide
  * (one card in the cover's colour). The old Turntable stays for anyone who placed one, but isn't offered any more.
  * The Music page tells us what plays through GTNative.widget / widgetLyrics; the position comes from the N.progress
@@ -79,7 +79,7 @@ import java.util.concurrent.Executors;
  */
 public class Widgets {
     static final String TAG = "gt-widgets";
-    static final String ACT = "app.genretube.WIDGET_ACT";
+    static final String ACT = "app.eligo.WIDGET_ACT";
     /** an Intent extra for MainActivity: what a widget asked for while the app wasn't running */
     static final String EXTRA = "gt_wact";
     /** NP: Small wide, LY: Lyrics, GLASS: Full size, OBS: Small square (the class names stay so placed widgets keep working) */
@@ -234,7 +234,7 @@ public class Widgets {
         }
         // the app was closed after these buttons were drawn: open it to do it, and draw buttons that open it directly
         try {
-            c.startActivity(new Intent(c, MainActivity.class).setAction("app.genretube.W_" + act).putExtra(EXTRA, act)
+            c.startActivity(new Intent(c, MainActivity.class).setAction("app.eligo.W_" + act).putExtra(EXTRA, act)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP));
         } catch (Exception e) { Log.w(TAG, "open app", e); }
         run(() -> { load(c); renderAll(c); });
@@ -645,7 +645,7 @@ public class Widgets {
     }
 
     static PendingIntent open(Context c, String act, int code) {
-        Intent i = new Intent(c, MainActivity.class).setAction("app.genretube.W_" + act).putExtra(EXTRA, act)
+        Intent i = new Intent(c, MainActivity.class).setAction("app.eligo.W_" + act).putExtra(EXTRA, act)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         return PendingIntent.getActivity(c, 400 + code, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
@@ -754,7 +754,7 @@ public class Widgets {
     static RemoteViews turntable(Context c, AppWidgetManager m, int wid) {
         String pkg = c.getPackageName();
         boolean none = id.isEmpty(), on = playing && !none;
-        String title = none ? "Nothing playing" : t, artist = none ? "genretube Music" : a;
+        String title = none ? "Nothing playing" : t, artist = none ? "Eligo Music" : a;
         int[] sz = sizePx(c, m, wid, TT);
         int S = Math.max(64, Math.min(420, Math.min(sz[0], sz[1])));
         Bitmap rec = record(c, S);

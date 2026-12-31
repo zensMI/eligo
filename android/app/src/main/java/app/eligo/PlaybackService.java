@@ -1,4 +1,4 @@
-package app.genretube;
+package app.eligo;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -78,13 +78,13 @@ public class PlaybackService extends Service {
         try {
             if (on) {
                 if (cpu == null) {
-                    cpu = ((android.os.PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "genretube:playback");
+                    cpu = ((android.os.PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "eligo:playback");
                     cpu.setReferenceCounted(false);
                 }
                 cpu.acquire(3 * 60 * 60 * 1000L);   // renewed on every song and play/pause, so this only ends a forgotten one
                 if (wifi == null) {
                     android.net.wifi.WifiManager wm = (android.net.wifi.WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
-                    if (wm != null) { wifi = wm.createWifiLock(android.net.wifi.WifiManager.WIFI_MODE_FULL_HIGH_PERF, "genretube:playback"); wifi.setReferenceCounted(false); }
+                    if (wm != null) { wifi = wm.createWifiLock(android.net.wifi.WifiManager.WIFI_MODE_FULL_HIGH_PERF, "eligo:playback"); wifi.setReferenceCounted(false); }
                 }
                 if (wifi != null && !wifi.isHeld()) wifi.acquire();
             } else {
@@ -127,7 +127,7 @@ public class PlaybackService extends Service {
         Intent open = new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
         PendingIntent content = PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         b.setSmallIcon(playing ? android.R.drawable.ic_media_play : android.R.drawable.ic_media_pause)
-            .setContentTitle(title == null || title.isEmpty() ? "genretube" : title)
+            .setContentTitle(title == null || title.isEmpty() ? "Eligo" : title)
             .setContentText(artist == null ? "" : artist)
             .setContentIntent(content)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
